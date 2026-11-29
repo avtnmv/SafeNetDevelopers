@@ -1,134 +1,114 @@
+import { BrandingHero } from './BrandingHero';
+import { BrandingHeroBackground } from './BrandingHeroBackground';
+import { BrandingCases } from './BrandingCases';
+import { ProcessIcon } from './ProcessIcon';
+import { BrandingScrollText } from './BrandingScrollText';
 import { AnchorLink } from '@/components/navigation/AnchorLink';
-import { Disclosure } from '@/components/ui/Disclosure';
+import { Faq } from '@/features/home/Faq';
 import { CreativeHeading } from '@/features/creative/CreativeHeading';
 import c from '@/features/creative/Creative.module.scss';
 import s from './Branding.module.scss';
-import { modules, process, deliverables, faq } from './data';
+import { modules, process, faq } from './data';
 
-function Mark() {
-  return (
-    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <path d="M50 8v84M8 50h84M20 20l60 60M20 80l60-60" stroke="currentColor" strokeWidth="16" />
-      <circle cx="50" cy="50" r="17" fill="currentColor" />
-    </svg>
-  );
-}
 export function BrandingPage() {
   return (
-    <>
+    <div className={s.page}>
       <section className={s.hero}>
+        <BrandingHeroBackground />
         <nav className={s.crumbs} aria-label="Навігаційний шлях">
           <AnchorLink href="/#creative-services">Наші послуги</AnchorLink>
           <span>/</span>
           <span aria-current="page">Брендинг</span>
         </nav>
-        <div className={s.heroGrid}>
-          <div>
-            <p className={c.eyebrow}>Брендинг та айдентика</p>
-            <h1>
-              Назва, голос
-              <br />і стиль <span>вашого бренду.</span>
-            </h1>
-            <p className={s.lead}>
-              Створюємо назви, логотипи, tone of voice та візуальну айдентику. Поєднуємо їх у
-              систему, яку ваша команда зможе використовувати на сайті, у соцмережах, презентаціях
-              та інших матеріалах.
-            </p>
-            <div className={s.actions}>
-              <AnchorLink href="#contact" className={c.lightButton}>
-                Обговорити брендинг ↗
-              </AnchorLink>
-              <AnchorLink href="#branding-work">Переглянути роботи ↓</AnchorLink>
-            </div>
-          </div>
-          <div
-            className={s.brandBoard}
-            aria-label="Демонстрація елементів бренду: знак, назва, типографіка, колір і повідомлення"
-          >
-            <div className={s.boardLogo}>
-              <Mark />
-              <strong>
-                форма<span>простір для вашого</span>
-              </strong>
-            </div>
-            <div className={s.boardType}>
-              <small>ТИПОГРАФІКА</small>
-              <span>Аа</span>
-              <p>Характер у кожній літері.</p>
-            </div>
-            <div className={s.boardVoice}>
-              <small>ГОЛОС БРЕНДУ</small>
-              <p>
-                Знайдіть місце
-                <br />
-                для своїх ідей.
-              </p>
-              <span>Зрозуміло. Відкрито. По-людськи.</span>
-            </div>
-            <div className={s.boardPalette}>
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-            <p className={s.demoLabel}>Демонстраційна концепція / Форма</p>
-          </div>
+        <BrandingHero />
+      </section>
+      <BrandingCases />
+      <section className={s.possibilities} aria-labelledby="branding-possibilities-heading">
+        <h2 id="branding-possibilities-heading">
+          Що можемо
+          <br />
+          створити та як
+        </h2>
+        <div className={s.possibilitiesBody}>
+          <p className={s.possibilitiesLabel}>
+            МОЖЛИВОСТІ
+            <br />
+            ТА ПІДХІД
+          </p>
+          <BrandingScrollText paragraphs={[
+            'Бренд — це враження, яке залишається після взаємодії з вашим бізнесом. Ми допомагаємо зробити його впізнаваним і зрозумілим: від першого знайомства до щоденного користування продуктом.',
+            'Розробляємо назву, логотип, фірмовий стиль, голос бренду, брендбук, макети та дизайн мерчу. Поєднуємо їх у цілісну систему, яка передає характер вашого бізнесу й працює на сайті, у соцмережах, презентаціях та друкованих матеріалах.',
+          ]} />
         </div>
       </section>
-      <section className={c.section} id="branding-work" tabIndex={-1} data-anchor-target>
+      <section className={c.section}>
         <CreativeHeading
-          label="Система в застосуванні"
-          title="Як бренд виглядає та звучить у житті"
-          description="Показуємо ідею бренду, створені елементи та їх застосування в матеріалах компанії."
+          label="Що створюємо"
+          title="Що формує ваш бренд"
+          description="Назва, комунікація й візуальний стиль спираються на одну погоджену ідею."
         />
-        <div className={s.showcase}>
-          <div className={s.poster}>
-            <span>форма / простір для роботи</span>
-            <h3>
-              Тут ідеї
-              <br />
-              знаходять
-              <br />
-              <em>своє місце.</em>
-            </h3>
-            <Mark />
-            <span>Думайте. Створюйте. Зустрічайтесь.</span>
-          </div>
-          <div className={s.stationery}>
-            <div className={s.businessCard}>
-              <Mark />
-              <strong>форма</strong>
-              <span>Місце для вашого наступного кроку.</span>
-            </div>
-            <div className={s.editorial}>
-              <small>ФОРМА / ПОВІДОМЛЕННЯ</small>
-              <p>
-                Ваша ідея.
-                <br />
-                Наш простір.
-                <br />
-                Нові можливості.
-              </p>
-            </div>
-          </div>
+        <div className={s.modules}>
+          {modules.map((item, i) => (
+            <article key={item.title}>
+              <div className={s.moduleTop}>
+                <span>0{i + 1}</span>
+                <span aria-hidden="true" className={s.symbol}>
+                  {i === 0 ? (
+                    <img src="/media/branding/naming-aa.svg" alt="" width="88" height="60" />
+                  ) : (
+                    item.symbol
+                  )}
+                </span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <div className={s.result}>
+                <small>РЕЗУЛЬТАТ</small>
+                <p>{item.result}</p>
+              </div>
+            </article>
+          ))}
         </div>
-        <div className={s.caseCaption}>
-          <div>
-            <h3>Форма — простір для ідей</h3>
-            <p>Демонстраційний проєкт, не клієнтський кейс.</p>
-          </div>
-          <p>
-            Приклад неймінгу, знака, голосу та айдентики для робочого простору. Відкритий знак і
-            прості повідомлення передають ідею взаємодії. Показані носії — концепції застосування.
+      </section>
+      <section className={s.darkSection}>
+        <h2 className={s.processHeading}>
+          <span>Як ми створюємо</span>
+          <br />
+          бренди, що зростають
+        </h2>
+        <div className={s.process}>
+          {process.map(({ title, items }, i) => (
+            <article key={title}>
+              <div className={s.processTop}>
+                <span className={s.processNumber}>0{i + 1}</span>
+                <ProcessIcon index={i} />
+              </div>
+              <div className={s.processContent}>
+                <h3>{title}</h3>
+                <ul>
+                  {items.map((item) => (
+                    <li key={item}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m10 8 4 4-4 4" />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className={`${s.softSection} ${s.situationsSection}`}>
+        <div className={s.situationsIntro}>
+          <p className={c.eyebrow}>Коли звертатися</p>
+          <h2>Створюєте новий бренд чи розвиваєте наявний?</h2>
+          <p className={s.situationsDescription}>
+            Почнемо з того, що вже є та що потрібно змінити. Визначимо склад роботи під вашу задачу.
           </p>
         </div>
-      </section>
-      <section className={s.softSection}>
-        <CreativeHeading
-          label="Коли звертатися"
-          title="Створюєте новий бренд чи розвиваєте наявний?"
-          description="Почнемо з того, що вже є та що потрібно змінити. Визначимо склад роботи під вашу задачу."
-        />
         <div className={s.situations}>
           {[
             [
@@ -152,80 +132,6 @@ export function BrandingPage() {
           ))}
         </div>
       </section>
-      <section className={c.section}>
-        <CreativeHeading
-          label="Що створюємо"
-          title="Що формує ваш бренд"
-          description="Назва, комунікація й візуальний стиль спираються на одну погоджену ідею."
-        />
-        <div className={s.modules}>
-          {modules.map((item, i) => (
-            <article key={item.title}>
-              <div className={s.moduleTop}>
-                <span>0{i + 1}</span>
-                <span aria-hidden="true" className={s.symbol}>
-                  {item.symbol}
-                </span>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <div className={s.result}>
-                <small>РЕЗУЛЬТАТ</small>
-                <p>{item.result}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className={s.scopeNote}>
-          Склад проєкту формуємо під задачу. Поглиблені дослідження, додаткові мови, motion,
-          упаковку й супровід впровадження погоджуємо окремо.
-        </p>
-      </section>
-      <section className={s.darkSection}>
-        <CreativeHeading
-          label="Процес"
-          title="Як ми працюємо над брендом"
-          description="Починаємо з бізнесу й аудиторії, погоджуємо напрям, розвиваємо обрану концепцію та перевіряємо її на потрібних матеріалах."
-        />
-        <div className={s.process}>
-          {process.map(([title, text, agreement], i) => (
-            <article key={title}>
-              <span>0{i + 1}</span>
-              <h3>{title}</h3>
-              <div>
-                <p>{text}</p>
-                <small>{agreement}</small>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className={c.section}>
-        <div className={s.delivery}>
-          <div>
-            <p className={c.eyebrow}>Що передаємо</p>
-            <h2>Усе для щоденної роботи з брендом</h2>
-            <p className={s.description}>
-              Передаємо погоджені матеріали, редаговані файли та правила використання. Ваша команда
-              зможе створювати нові матеріали, зберігаючи стиль і характер бренду.
-            </p>
-            <div className={s.guide}>
-              <Mark />
-              <span>
-                Ваш бренд.
-                <br />
-                Усе на своїх місцях.
-              </span>
-              <small>ФАЙЛИ / ПРАВИЛА / ШАБЛОНИ</small>
-            </div>
-          </div>
-          <ul>
-            {deliverables.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
       <section className={s.estimate}>
         <p className={c.eyebrow}>Вартість і строки</p>
         <h2>
@@ -245,7 +151,7 @@ export function BrandingPage() {
           <span>Глибина підготовки</span>
         </div>
         <AnchorLink href="#contact" className={c.darkButton}>
-          Отримати пропозицію ↗
+          Отримати пропозицію
         </AnchorLink>
       </section>
       <section className={c.section}>
@@ -257,33 +163,13 @@ export function BrandingPage() {
         <div className={s.related}>
           <AnchorLink href="/web-development">
             <span>Створення сайтів</span>
-            <span aria-hidden="true">↗</span>
           </AnchorLink>
           <AnchorLink href="/development">
             <span>Індивідуальна розробка</span>
-            <span aria-hidden="true">↗</span>
           </AnchorLink>
         </div>
       </section>
-      <section className={s.softSection}>
-        <div className={s.faq}>
-          <div>
-            <p className={c.eyebrow}>Питання та відповіді</p>
-            <h2>
-              Перед початком
-              <br />
-              роботи
-            </h2>
-          </div>
-          <div>
-            {faq.map(([title, text]) => (
-              <Disclosure key={title} title={title} reveal={false}>
-                <p>{text}</p>
-              </Disclosure>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+      <Faq items={faq.map(([question, answer]) => ({ question, answer }))} />
+    </div>
   );
 }

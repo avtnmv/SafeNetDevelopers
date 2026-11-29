@@ -1,11 +1,12 @@
 import s from './Contact.module.scss';
 import { PhoneInput } from './PhoneInput';
 import { PlanSelect } from './PlanSelect';
+import { ContactFormHeading } from './ContactVariant';
 export function ContactFormContent() {
   return (
     <>
       <div className={s.formHeading}>
-        <h3>Розрахуємо ваш сайт за 15 хвилин</h3>
+        <ContactFormHeading />
       </div>
       <div className={s.fields}>
         <label htmlFor="contact-name">

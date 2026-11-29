@@ -2,7 +2,11 @@ import { Disclosure } from '@/components/ui/Disclosure';
 import { faq } from './data';
 import s from './Faq.module.scss';
 
-export function Faq() {
+export function Faq({
+  items = faq,
+}: {
+  items?: ReadonlyArray<{ question: string; answer: string }>;
+}) {
   return (
     <section
       id="faq"
@@ -12,13 +16,13 @@ export function Faq() {
       className={`${s.section} ${s.faq}`}
     >
       <div>
-        <h2 id="faq-heading">Запитання.</h2>
+        <h2 id="faq-heading">Запитання</h2>
         <p>
           Маєте запитання? Ми підготували відповіді на все, що потрібно знати про співпрацю з нами.
         </p>
       </div>
       <div>
-        {faq.map((item) => (
+        {items.map((item) => (
           <Disclosure key={item.question} title={item.question}>
             <p>{item.answer}</p>
           </Disclosure>

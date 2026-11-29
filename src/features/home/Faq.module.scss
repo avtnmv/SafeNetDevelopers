@@ -15,7 +15,7 @@
     }
     p {
       max-width: 400px;
-      margin-top: 40px;
+      margin-top: 24px;
     }
   }
   details {
@@ -45,9 +45,6 @@
   .faq {
     grid-template-columns: 1fr;
     gap: 35px;
-    > div:first-child p {
-      margin-top: 26px;
-    }
     details {
       padding: 22px;
     }

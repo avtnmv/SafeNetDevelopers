@@ -7,16 +7,18 @@ export function CreativeHeading({
   description,
   breakBefore,
 }: {
-  label: string;
+  label?: string;
   title: string;
   description?: string;
   breakBefore?: string;
 }) {
   return (
     <header className={s.heading}>
-      <p className={s.eyebrow} data-reveal="fade">
-        {label}
-      </p>
+      {label && (
+        <p className={s.eyebrow} data-reveal="fade">
+          {label}
+        </p>
+      )}
       <div className={s.headingRow}>
         <h2 data-reveal="words">
           {title.split(' ').map((word, i) => (
