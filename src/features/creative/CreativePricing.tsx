@@ -25,7 +25,7 @@ export function CreativePricing() {
                 {plan.id === 'business' && <span>Рекомендуємо</span>}
               </div>
               <p className={s.price}>
-                {offer.price ? `$${offer.price}` : 'За оцінкою'}
+                {offer.price ? `від $${offer.price}` : 'За оцінкою'}
                 {offer.price && <small>/ проєкт</small>}
               </p>
               <p>{offer.description}</p>
@@ -63,7 +63,7 @@ export function CreativePricing() {
         })}
       </div>
       <p className={s.pricingNote}>
-        Оплата 50/50 · Договір і рахунок для ФОП/ТОВ · SEO додатково +$75
+        Поетапна оплата · Договір і рахунок для ФОП/ТОВ · Вартість після оцінки задачі
       </p>
     </section>
   );

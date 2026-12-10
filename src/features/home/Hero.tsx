@@ -13,13 +13,17 @@ export function Hero() {
       </div>
       <div className={s.top}>
         <h1 className={s.wordmark}>
-          Сайт для бізнесу
+          Розробка сайтів
           <br />
-          <span>за 3 дні</span>
+          <span>
+            від команди, яка
+            <br />
+            захищає бізнес
+          </span>
         </h1>
         <ul className={s.services}>
-          <li>Фіксована ціна $300 / $500</li>
-          <li>Запуск за 3 дні</li>
+          <li>Структура та дизайн під вашу задачу</li>
+          <li>Аналітика та інтеграції</li>
           <li>Перевірка безпеки + звіт</li>
           <li>Домен, сайт і доступи — ваші</li>
         </ul>
@@ -33,11 +37,14 @@ export function Hero() {
       <div className={s.bottom}>
         <div className={s.copy}>
           <p className={s.description}>
-            Лендінг або сайт, який приймає заявки в Telegram і належить вам.{' '}
-            <span>Структура, тексти, дизайн — за 3 дні. $300 або $500. Ціна фіксована.</span>
+            Починаємо з вашої задачі та аудиторії.{' '}
+            <span>
+              Продумуємо структуру й тексти, створюємо дизайн, розробляємо сайт і перевіряємо
+              безпеку. Готуємо його до реклами, пошуку та подальшого розвитку.
+            </span>
           </p>
           <div className={s.actions}>
-            <ActionLink href="#contact">Розрахувати сайт за 15 хвилин</ActionLink>
+            <ActionLink href="#contact">Обговорити проєкт</ActionLink>
             <ActionLink href="#projects" secondary>
               Дивитися кейси
             </ActionLink>

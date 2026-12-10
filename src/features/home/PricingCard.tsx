@@ -14,7 +14,7 @@ export function PricingCard({ offer, seo }: { offer: PricingOffer; seo: boolean 
         </div>
         <p className={s.description}>{offer.description}</p>
         <p className={`${s.price} ${total === null ? s.customPrice : ''}`} aria-live="polite">
-          {total === null ? 'За оцінкою' : `$${total}`}
+          {total === null ? 'За оцінкою' : `від $${total}`}
           <small>{total === null ? (seo ? `+ $${seoPrice} за SEO` : '') : '/проєкт'}</small>
         </p>
         <p className={s.scope}>{offer.scope}</p>
@@ -34,9 +34,9 @@ export function PricingCard({ offer, seo }: { offer: PricingOffer; seo: boolean 
         beforeNavigate={() => {
           document.dispatchEvent(new CustomEvent('site:plan', { detail: offer.id }));
         }}
-        aria-label={`${offer.id === 'custom' ? 'Обговорити' : 'Обрати'}: ${offer.name}`}
+        aria-label={`Розрахувати проєкт: ${offer.name}`}
       >
-        {offer.id === 'custom' ? 'Обговорити завдання' : `Обрати ${offer.name} — $${total}`}
+        Розрахувати мій проєкт
       </AnchorLink>
     </article>
   );

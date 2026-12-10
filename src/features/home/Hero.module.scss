@@ -40,9 +40,9 @@
 }
 .top {
   display: grid;
-  grid-template-columns: 3fr 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 30px;
-  align-items: center;
+  align-items: end;
 }
 .wordmark {
   min-width: 0;
@@ -56,7 +56,10 @@
   }
 }
 .services {
+  justify-self: end;
+  margin: 0;
   padding: 0;
+  text-align: left;
   list-style: none;
   font-size: 18px;
   line-height: 1.8;
@@ -173,7 +176,7 @@
   }
   .services {
     align-self: flex-end;
-    text-align: right;
+    text-align: left;
     font-size: 14px;
     margin: 0;
   }
@@ -241,4 +244,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.wordmark {
+  font-size: clamp(40px, 5.4vw, 92px);
+  line-height: 1;
 }

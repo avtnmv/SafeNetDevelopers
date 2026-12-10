@@ -36,35 +36,37 @@ export function CreativeReviews() {
           </div>
         </div>
       </div>
-      <div className={s.reviewControls}>
-        <button
-          type="button"
-          onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}
-          aria-label="Попередній відгук"
-        >
-          Назад
-        </button>
-        <div className={s.dots}>
-          {testimonials.map((item, i) => (
-            <button
-              key={item.name}
-              type="button"
-              aria-label={`Відгук ${i + 1}: ${item.name}`}
-              aria-pressed={i === index}
-              onClick={() => setIndex(i)}
-            >
-              <span />
-            </button>
-          ))}
+      {testimonials.length > 1 && (
+        <div className={s.reviewControls}>
+          <button
+            type="button"
+            onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}
+            aria-label="Попередній відгук"
+          >
+            Назад
+          </button>
+          <div className={s.dots}>
+            {testimonials.map((item, i) => (
+              <button
+                key={item.name}
+                type="button"
+                aria-label={`Відгук ${i + 1}: ${item.name}`}
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setIndex((index + 1) % testimonials.length)}
+            aria-label="Наступний відгук"
+          >
+            Далі
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setIndex((index + 1) % testimonials.length)}
-          aria-label="Наступний відгук"
-        >
-          Далі
-        </button>
-      </div>
+      )}
     </section>
   );
 }

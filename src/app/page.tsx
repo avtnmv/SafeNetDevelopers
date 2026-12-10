@@ -19,9 +19,9 @@ export default function HomePage() {
     <>
       <SeoSchema />
       <CreativeHero />
-      <CreativeStudio />
-      <CreativeServices />
       <CreativeWork />
+      <CreativeServices />
+      <CreativeStudio />
       <CreativeFaq />
       <CreativeReviews />
       <CreativeApproach />

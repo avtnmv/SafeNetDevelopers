@@ -22,6 +22,23 @@ export function ContactForm({ children }: { children: ReactNode }) {
         `Брендинг · ${data.get('brandingTask') || ''}\n${data.get('message') || ''}`,
       );
     }
+    if (data.has('budget')) {
+      const questions = [
+        ['businessContext', 'Бізнес та аудиторія'],
+        ['existingSite', 'Поточний сайт'],
+        ['siteGoal', 'Задача'],
+        ['siteScope', 'Функції та обсяг'],
+        ['budget', 'Бюджет'],
+        ['launchContext', 'Запуск і погодження'],
+      ];
+      data.set(
+        'message',
+        [
+          ...questions.map(([key, label]) => `${label}: ${data.get(key) || 'Не вказано'}`),
+          `Додатково: ${data.get('message') || 'Не вказано'}`,
+        ].join('\n'),
+      );
+    }
     busy.current = true;
     setPending(true);
     setStatus('Перевіряємо номер…');

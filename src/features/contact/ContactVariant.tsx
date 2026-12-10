@@ -5,11 +5,7 @@ import type { ReactNode } from 'react';
 export function ContactFormHeading() {
   const pathname = usePathname();
   return (
-    <h3>
-      {pathname === '/development'
-        ? 'Обговоримо вашу розробку за 15 хвилин'
-        : 'Розрахуємо ваш сайт за 15 хвилин'}
-    </h3>
+    <h3>{pathname === '/development' ? 'Обговорімо вашу розробку' : 'Обговорімо ваш сайт'}</h3>
   );
 }
 

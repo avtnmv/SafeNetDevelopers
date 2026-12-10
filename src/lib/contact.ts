@@ -2,8 +2,11 @@ import { createHash } from 'node:crypto';
 import { validatePhone } from './phone.ts';
 
 const plans = {
-  start: 'Старт',
-  business: 'Бізнес',
+  start: 'Лендінг',
+  business: 'Сайт компанії',
+  corporate: 'Корпоративний сайт / каталог',
+  commerce: 'Магазин / сервіс / кабінет',
+  'brand-site': 'Бренд + сайт',
   custom: 'Допоможіть обрати',
   branding: 'Брендинг',
 };
@@ -143,7 +146,7 @@ export function createContactHandler(options: {
       `Ім’я: ${data.name}`,
       `Контакт: ${data.phone}`,
       `Email: ${data.email || 'Не вказано'}`,
-      `${data.plan === 'branding' ? 'Послуга' : 'Тариф'}: ${plans[data.plan]}`,
+      `${data.plan === 'branding' ? 'Послуга' : 'Формат'}: ${plans[data.plan]}`,
       '',
       'Деталі:',
       data.message || 'Не вказано',

@@ -3,8 +3,36 @@ import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import { useEffect, useRef, useState } from 'react';
 import s from './PlanSelect.module.scss';
 const options = [
-  { value: 'start', title: 'Старт', detail: 'Лендінг для вашого бізнесу', price: '$300' },
-  { value: 'business', title: 'Бізнес', detail: 'Більше сторінок і можливостей', price: '$500' },
+  {
+    value: 'start',
+    title: 'Лендінг',
+    detail: 'Одна сторінка під цільову дію',
+    price: 'від $500',
+  },
+  {
+    value: 'business',
+    title: 'Сайт компанії',
+    detail: 'Структура під послуги вашої компанії',
+    price: 'від $1200',
+  },
+  {
+    value: 'corporate',
+    title: 'Корпоративний сайт / каталог',
+    detail: 'Каталог, контент та інтеграції',
+    price: 'від $2500',
+  },
+  {
+    value: 'commerce',
+    title: 'Магазин / сервіс / кабінет',
+    detail: 'Індивідуальна оцінка функціональності',
+    price: 'від $3500',
+  },
+  {
+    value: 'brand-site',
+    title: 'Бренд + сайт',
+    detail: 'Фірмовий стиль і сайт компанії',
+    price: 'від $1600',
+  },
   {
     value: 'custom',
     title: 'Допоможіть обрати',

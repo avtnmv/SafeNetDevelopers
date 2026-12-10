@@ -25,34 +25,34 @@ export function Advantages() {
             <article className={s.statistic} aria-labelledby="completed-projects-label">
               <div className={s.metric}>
                 <strong>
-                  <Counter value={50} suffix="+" />
+                  <Counter value={1} suffix="" />
                 </strong>
                 <span className={s.index} aria-hidden="true">
                   01
                 </span>
               </div>
               <div className={s.details}>
-                <h3 id="completed-projects-label">Успішно завершених проєктів</h3>
+                <h3 id="completed-projects-label">Команда на весь цикл</h3>
                 <p>
-                  Ми реалізували понад 50 проєктів, які допомагають компаніям отримувати реальні
-                  результати.
+                  Дизайнери, розробники та фахівці з кібербезпеки працюють над спільною задачею
+                  вашого бізнесу.
                 </p>
               </div>
             </article>
             <article className={s.statistic} aria-labelledby="launch-time-label">
               <div className={s.metric}>
                 <strong>
-                  <Counter value={3} suffix=" дні" />
+                  <Counter value={12} suffix=" міс." />
                 </strong>
                 <span className={s.index} aria-hidden="true">
                   02
                 </span>
               </div>
               <div className={s.details}>
-                <h3 id="launch-time-label">До запуску сайту із SafeNet Developers</h3>
+                <h3 id="launch-time-label">Відповідальності після запуску</h3>
                 <p>
-                  Готовий сайт за 3 дні без складних брифів і підписок. Старт від 50% суми, решта —
-                  після готовності.
+                  Безкоштовно виправляємо власні технічні помилки протягом року. Нові функції та
+                  розвиток погоджуємо окремо.
                 </p>
               </div>
             </article>

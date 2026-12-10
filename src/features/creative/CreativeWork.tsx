@@ -27,11 +27,7 @@ const visibleProjects = projects.filter((project) =>
 export function CreativeWork() {
   return (
     <section className={s.section} id="creative-work" tabIndex={-1} data-anchor-target>
-      <CreativeHeading
-        label="Вибрані роботи"
-        title="Проєкти, у яких ідеї стають досвідом."
-        description="Кожен бізнес має свою історію. Ми допомагаємо розповісти її через дизайн, функціональність і продумані деталі."
-      />
+      <CreativeHeading label="Вибрані роботи" title="Проєкти, у яких ідеї стають досвідом." />
       <div className={s.projects}>
         {visibleProjects.map((project) => (
           <article className={s.project} key={project.slug} data-reveal="card">
@@ -67,9 +63,9 @@ export function CreativeWork() {
                 href={caseLinks[project.slug]}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Дивитися демо ${project.name} — у новій вкладці`}
+                aria-label={`Відкрити сайт ${project.name} — у новій вкладці`}
               >
-                Дивитися демо <ArrowUpRight />
+                Відкрити сайт <ArrowUpRight />
               </a>
             )}
           </article>

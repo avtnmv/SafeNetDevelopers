@@ -131,3 +131,22 @@ test('branding inquiries preserve the brief and are labeled as a service', async
   });
   assert.equal((await handler(request(payload))).status, 200);
 });
+
+test('new website formats are accepted and delivered with the qualification details', async () => {
+  for (const plan of ['start', 'business', 'corporate', 'commerce', 'brand-site']) {
+    const data = {
+      ...valid(),
+      plan,
+      message: 'Бюджет: $1 500–3 000\nЗадача: Заявки\nФункції та обсяг: CRM',
+    };
+    assert.ok(validateContact(data));
+    let sent;
+    const handler = setup(async (_url, init) => {
+      sent = JSON.parse(init.body).text;
+      return Response.json({ ok: true });
+    });
+    assert.equal((await handler(request(data))).status, 200);
+    assert.ok(sent.includes(data.message));
+    assert.ok(sent.includes('Формат:'));
+  }
+});

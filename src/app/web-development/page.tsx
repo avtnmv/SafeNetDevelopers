@@ -12,8 +12,8 @@ import { Team } from '@/features/home/Team';
 import { Faq } from '@/features/home/Faq';
 import { Pricing } from '@/features/home/Pricing';
 export const metadata = pageMetadata(
-  'Сайт для бізнесу за 3 дні — SafeNet Developers',
-  'Сайт для бізнесу за 3 дні: дизайн, тексти, розробка та перевірка безпеки. Пакети «Старт» і «Бізнес», договір та оплата 50/50.',
+  'Розробка сайтів для бізнесу — SafeNet Developers',
+  'Сайти під завдання бізнесу: структура, дизайн, розробка, аналітика та перевірка безпеки. Лендінги від $500. Вартість і терміни погоджуємо після обговорення задачі.',
   '/web-development',
 );
 
@@ -24,12 +24,12 @@ export default function WebDevelopmentPage() {
       <Hero />
       <TrustStrip />
       <ProjectsSection />
-      <Pricing />
       <Services />
       <Advantages />
       <Process />
-      <Testimonials />
+      <Pricing />
       <Results />
+      <Testimonials />
       <Team />
       <Faq />
     </>

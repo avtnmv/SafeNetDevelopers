@@ -1,3 +1,4 @@
+import { pricingPlans } from '@/features/home/pricing-data';
 import { site, socialLinks } from '@/config/site';
 export function SeoSchema() {
   const data = {
@@ -27,22 +28,13 @@ export function SeoSchema() {
         serviceType: 'Web development',
         provider: { '@id': `${site.url}/#organization` },
         url: `${site.url}/web-development#pricing`,
-        offers: [
-          {
-            '@type': 'Offer',
-            name: 'Старт',
-            price: '300',
-            priceCurrency: 'USD',
-            url: `${site.url}/web-development#pricing`,
-          },
-          {
-            '@type': 'Offer',
-            name: 'Бізнес',
-            price: '500',
-            priceCurrency: 'USD',
-            url: `${site.url}/web-development#pricing`,
-          },
-        ],
+        offers: pricingPlans.map((plan) => ({
+          '@type': 'AggregateOffer',
+          name: plan.name,
+          lowPrice: String(plan.offers[0].price),
+          priceCurrency: 'USD',
+          url: `${site.url}/web-development#pricing`,
+        })),
       },
     ],
   };

@@ -386,3 +386,13 @@
     white-space: normal;
   }
 }
+
+.form {
+  width: 570px;
+  max-width: 100%;
+}
+@media (max-width: 809px) {
+  .form {
+    width: 100%;
+  }
+}

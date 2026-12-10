@@ -1,3 +1,4 @@
+import { WebsiteQuestions } from './WebsiteQuestions';
 import s from './Contact.module.scss';
 import { PhoneInput } from './PhoneInput';
 import { PlanSelect } from './PlanSelect';
@@ -25,9 +26,10 @@ export function ContactFormContent() {
           />
         </label>
         <PlanSelect />
+        <WebsiteQuestions />
         <label htmlFor="contact-message">
           Деталі (необов’язково)
-          <textarea id="contact-message" name="message" rows={2} maxLength={2500} />
+          <textarea id="contact-message" name="message" rows={2} maxLength={800} />
         </label>
       </div>
       <button type="submit">Надіслати заявку</button>

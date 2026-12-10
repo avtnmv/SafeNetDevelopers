@@ -1,11 +1,8 @@
-'use client';
-import { useState, type CSSProperties } from 'react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import s from './Pricing.module.scss';
 import { PricingCard } from './PricingCard';
 import { pricingPlans } from './pricing-data';
 export function Pricing() {
-  const [planIndex, setPlanIndex] = useState(0);
   return (
     <section
       id="pricing"
@@ -14,45 +11,24 @@ export function Pricing() {
       className={s.section}
       aria-label="Вартість послуг"
     >
-      <SectionHeading label="Прозорі ціни" title="Вартість." />
-      <div
-        className={s.toggle}
-        role="group"
-        aria-label="Оберіть тариф"
-        style={{ '--plan-index': planIndex } as CSSProperties}
-      >
-        <span aria-hidden="true" className={s.indicator} />
-        {pricingPlans.map((item, index) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-pressed={index === planIndex}
-            onClick={() => setPlanIndex(index)}
-          >
-            {item.id === 'business' && <span className={s.tabRecommended}>Рекомендовано</span>}
-            {item.name}
-          </button>
-        ))}
-      </div>
+      <SectionHeading label="Формати співпраці" title="Сайт під вашу задачу" />
       <div className={s.cards}>
-        {pricingPlans.map((plan, index) => (
-          <div key={plan.id} className={`${s.offers} ${index !== planIndex ? s.inactive : ''}`}>
-            {plan.offers.map((offer) => (
-              <PricingCard key={offer.id} offer={offer} seo={false} />
-            ))}
+        {pricingPlans.map((plan) => (
+          <div key={plan.id} className={s.offers}>
+            <PricingCard offer={plan.offers[0]} seo={false} />
           </div>
         ))}
       </div>
       <div className={s.note}>
-        <p className={s.noteLabel}>Без прихованих платежів</p>
+        <p className={s.noteLabel}>Прозора оцінка</p>
         <p className={s.pricingNote}>
-          Оплата 50/50 · Ціна не зміниться під час роботи · Рахунок для ФОП/ТОВ.
+          Вартість залежить від структури, функцій та інтеграцій. Після обговорення задачі готуємо
+          пропозицію з погодженим обсягом робіт, ціною та термінами.
         </p>
       </div>
       <p className={s.extras}>
-        Додатково: сторінка — $50 · друга мова — $100 · оплата на сайті — $80 · логотип — $100 ·
-        перевірка наявного сайту — $99 · SEO — $75. Редизайн лендінгу — $300. Інтернет-магазин —
-        окрема оцінка.
+        Для проєктів до $1 500 — оплата 50/50, від $1 500 — у три етапи: 30/40/30. Додаткові
+        функції, мовні версії, реклама та SEO-просування оцінюються окремо.
       </p>
     </section>
   );

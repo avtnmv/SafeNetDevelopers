@@ -36,19 +36,6 @@ export function CreativeHero() {
           <span>Україна / Працюємо по всьому світу</span>
         </div>
       </CreativeHeroSurface>
-      <section className={s.intro}>
-        <p className={s.eyebrow}>Від першої ідеї до запуску</p>
-        <h2 data-reveal="fade">Дизайн і розробка для тих, хто рухає бізнес уперед.</h2>
-        <div className={s.introBottom}>
-          <p>
-            Поєднуємо виразну візуальну мову, зрозумілий інтерфейс та надійний код. Для нових ідей і
-            брендів із великою історією.
-          </p>
-          <AnchorLink className={s.darkButton} href="#contact">
-            Обговорити проєкт
-          </AnchorLink>
-        </div>
-      </section>
     </>
   );
 }
