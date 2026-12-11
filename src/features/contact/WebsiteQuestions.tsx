@@ -1,9 +1,4 @@
-'use client';
-import { usePathname } from 'next/navigation';
-
 export function WebsiteQuestions() {
-  const pathname = usePathname();
-  if (pathname !== '/' && pathname !== '/web-development') return null;
   return (
     <>
       <label htmlFor="contact-business">

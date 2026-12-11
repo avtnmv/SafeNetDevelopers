@@ -1,3 +1,4 @@
+import { ContactSection } from '@/features/contact/ContactSection';
 import { pageMetadata } from '@/lib/seo';
 import { SeoSchema } from '@/components/SeoSchema';
 import { TrustStrip } from '@/features/home/TrustStrip';
@@ -32,6 +33,7 @@ export default function WebDevelopmentPage() {
       <Testimonials />
       <Team />
       <Faq />
+      <ContactSection variant="web" />
     </>
   );
 }

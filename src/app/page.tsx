@@ -1,3 +1,4 @@
+import { ContactSection } from '@/features/contact/ContactSection';
 import { SeoSchema } from '@/components/SeoSchema';
 import { site } from '@/config/site';
 import { pageMetadata } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default function HomePage() {
       <CreativeFaq />
       <CreativeReviews />
       <CreativeApproach />
+      <ContactSection variant="general" />
     </>
   );
 }

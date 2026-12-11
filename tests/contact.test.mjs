@@ -124,12 +124,48 @@ test('branding inquiries preserve the brief and are labeled as a service', async
   assert.ok(validateContact(payload));
   const handler = setup(async (_url, init) => {
     const body = JSON.parse(init.body);
-    assert.ok(body.text.includes('Послуга: Брендинг'));
+    assert.ok(body.text.includes('Послуга / формат: Брендинг'));
     assert.ok(body.text.includes(payload.message));
     assert.ok(!body.text.includes('Тариф:'));
     return new Response(JSON.stringify({ ok: true }), { status: 200 });
   });
   assert.equal((await handler(request(payload))).status, 200);
+});
+
+test('general service choices are validated and delivered with their service label', async () => {
+  for (const plan of ['sites', 'development', 'security', 'content', 'graphic', 'branding']) {
+    assert.ok(validateContact({ ...valid(), plan }));
+  }
+  assert.equal(validateContact({ ...valid(), plan: 'unknown-service' }), null);
+  let delivered;
+  const handler = setup(async (_url, init) => {
+    delivered = JSON.parse(init.body).text;
+    return Response.json({ ok: true });
+  });
+  assert.equal((await handler(request({ ...valid(), plan: 'branding' }))).status, 200);
+  assert.match(delivered, /Послуга \/ формат: Брендинг/);
+});
+
+test('graphic design form choices are accepted and delivered with the selected task', async () => {
+  for (const plan of [
+    'graphic-social',
+    'graphic-ads',
+    'graphic-slides',
+    'graphic-covers',
+    'graphic-products',
+    'graphic-print',
+    'graphic-help',
+  ]) {
+    assert.ok(validateContact({ ...valid(), plan }), plan);
+  }
+  let delivered;
+  const handler = setup(async (_url, init) => {
+    delivered = JSON.parse(init.body).text;
+    return Response.json({ ok: true });
+  });
+  assert.equal((await handler(request({ ...valid(), plan: 'graphic-slides' }))).status, 200);
+  assert.match(delivered, /Послуга \/ формат: Презентація/);
+  assert.equal(validateContact({ ...valid(), plan: 'graphic-unknown' }), null);
 });
 
 test('new website formats are accepted and delivered with the qualification details', async () => {
@@ -147,6 +183,6 @@ test('new website formats are accepted and delivered with the qualification deta
     });
     assert.equal((await handler(request(data))).status, 200);
     assert.ok(sent.includes(data.message));
-    assert.ok(sent.includes('Формат:'));
+    assert.ok(sent.includes('Послуга / формат:'));
   }
 });

@@ -51,6 +51,9 @@
   left: 0;
   right: 0;
   z-index: 5;
+  max-height: min(360px, 55svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 6px;
   border: 1px solid #e5e5e5;

@@ -1,13 +1,14 @@
-import { WebsiteQuestions } from './WebsiteQuestions';
 import s from './Contact.module.scss';
+import { WebsiteQuestions } from './WebsiteQuestions';
 import { PhoneInput } from './PhoneInput';
 import { PlanSelect } from './PlanSelect';
-import { ContactFormHeading } from './ContactVariant';
-export function ContactFormContent() {
+import { contactCopy, type ContactVariant } from '@/lib/contact-options';
+export function ContactFormContent({ variant = 'general' }: { variant?: ContactVariant }) {
+  const copy = contactCopy[variant];
   return (
     <>
       <div className={s.formHeading}>
-        <ContactFormHeading />
+        <h3>{copy.heading}</h3>
       </div>
       <div className={s.fields}>
         <label htmlFor="contact-name">
@@ -25,11 +26,17 @@ export function ContactFormContent() {
             maxLength={254}
           />
         </label>
-        <PlanSelect />
-        <WebsiteQuestions />
+        <PlanSelect variant={variant} />
+        {variant === 'web' && <WebsiteQuestions />}
         <label htmlFor="contact-message">
           Деталі (необов’язково)
-          <textarea id="contact-message" name="message" rows={2} maxLength={800} />
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={2}
+            maxLength={variant === 'web' ? 800 : 2500}
+            placeholder={copy.placeholder}
+          />
         </label>
       </div>
       <button type="submit">Надіслати заявку</button>

@@ -1,3 +1,4 @@
+import { BrandingContact } from '@/features/branding/BrandingContact';
 import { pageMetadata } from '@/lib/seo';
 import { BrandingPage } from '@/features/branding/BrandingPage';
 export const metadata = pageMetadata(
@@ -6,5 +7,10 @@ export const metadata = pageMetadata(
   '/branding',
 );
 export default function Page() {
-  return <BrandingPage />;
+  return (
+    <>
+      <BrandingPage />
+      <BrandingContact />
+    </>
+  );
 }

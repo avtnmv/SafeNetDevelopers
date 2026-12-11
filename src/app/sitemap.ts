@@ -3,6 +3,7 @@ import { site } from '@/config/site';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, changeFrequency: 'monthly', priority: 1 },
+    { url: `${site.url}/graphic-design`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${site.url}/branding`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${site.url}/development`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${site.url}/web-development`, changeFrequency: 'monthly', priority: 0.9 },

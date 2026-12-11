@@ -2,46 +2,11 @@
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import { useEffect, useRef, useState } from 'react';
 import s from './PlanSelect.module.scss';
-const options = [
-  {
-    value: 'start',
-    title: 'Лендінг',
-    detail: 'Одна сторінка під цільову дію',
-    price: 'від $500',
-  },
-  {
-    value: 'business',
-    title: 'Сайт компанії',
-    detail: 'Структура під послуги вашої компанії',
-    price: 'від $1200',
-  },
-  {
-    value: 'corporate',
-    title: 'Корпоративний сайт / каталог',
-    detail: 'Каталог, контент та інтеграції',
-    price: 'від $2500',
-  },
-  {
-    value: 'commerce',
-    title: 'Магазин / сервіс / кабінет',
-    detail: 'Індивідуальна оцінка функціональності',
-    price: 'від $3500',
-  },
-  {
-    value: 'brand-site',
-    title: 'Бренд + сайт',
-    detail: 'Фірмовий стиль і сайт компанії',
-    price: 'від $1600',
-  },
-  {
-    value: 'custom',
-    title: 'Допоможіть обрати',
-    detail: 'Підберемо рішення під вашу задачу',
-    price: null,
-  },
-];
-export function PlanSelect() {
-  const [value, setValue] = useState('custom');
+import { contactOptions, contactCopy, type ContactVariant } from '@/lib/contact-options';
+export function PlanSelect({ variant = 'general' }: { variant?: ContactVariant }) {
+  const options = contactOptions[variant];
+  const copy = contactCopy[variant];
+  const [value, setValue] = useState(variant === 'graphic' ? 'graphic-help' : 'custom');
   const details = useRef<HTMLDetailsElement>(null);
   const selected = options.find((option) => option.value === value)!;
   useEffect(() => {
@@ -59,10 +24,10 @@ export function PlanSelect() {
       document.removeEventListener('site:plan', select);
       document.removeEventListener('pointerdown', outside);
     };
-  }, []);
+  }, [options]);
   return (
     <div className={s.field}>
-      <span id="contact-plan-label">Формат вашого сайту</span>
+      <span id="contact-plan-label">{copy.label}</span>
       <details
         ref={details}
         className={s.select}
@@ -82,8 +47,8 @@ export function PlanSelect() {
             <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.5" />
           </svg>
         </summary>
-        <fieldset className={s.options}>
-          <legend>Оберіть формат сайту</legend>
+        <fieldset className={s.options} data-scroll-native>
+          <legend>{copy.legend}</legend>
           {options.map((option) => (
             <label key={option.value} className={s.option}>
               <input

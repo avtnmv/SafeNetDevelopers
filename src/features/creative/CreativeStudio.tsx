@@ -51,28 +51,29 @@ export function CreativeStudio() {
             description: 'Дизайн, розробка, маркетинг і кібербезпека в одній команді.',
           },
           {
-            value: 1,
-            suffix: '',
-            label: 'Спільна команда',
-            description: 'Від структури та дизайну до розробки й перевірки безпеки.',
+            value: 50,
+            suffix: '/50',
+            label: 'Прозора оплата',
+            description:
+              'Половина перед стартом, решта — після погодження результату. Умови фіксуємо в договорі.',
           },
           {
-            value: 12,
-            suffix: ' міс.',
-            label: 'Відповідальність за код',
+            value: 1,
+            label: 'Партнер для всіх задач',
             description:
-              'Безкоштовно виправляємо власні технічні помилки протягом року після запуску.',
+              'Від стратегії та дизайну до розробки, контенту й безпеки — працюємо як єдина команда.',
           },
           {
             value: 100,
             suffix: '%',
-            label: 'Сайт належить вам',
-            description: 'Домен, код, контент та всі доступи передаємо вам.',
+            label: 'Прозорість на кожному етапі',
+            description:
+              'До старту погоджуємо обсяг, строки та вартість. Ви знаєте, що отримаєте й коли.',
           },
         ].map((item) => (
           <article key={item.label} data-reveal="fade">
             <strong>
-              <Counter value={item.value} suffix={item.suffix} prefix={''} />
+              <Counter value={item.value} suffix={item.suffix} />
             </strong>
             <h3>{item.label}</h3>
             <p>{item.description}</p>

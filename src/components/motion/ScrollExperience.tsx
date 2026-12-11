@@ -161,6 +161,11 @@ export function ScrollExperience() {
         document.dispatchEvent(
           new CustomEvent('site:anchor', { detail: { hash: window.location.hash } }),
         );
+      else {
+        // Reset both native scrolling and any pending smooth-scroll target on page navigation.
+        scroll.current?.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
     });
     reduced.addEventListener('change', observe);
     return () => {

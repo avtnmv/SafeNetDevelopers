@@ -1,3 +1,4 @@
+import { ContactSection } from '@/features/contact/ContactSection';
 import { pageMetadata } from '@/lib/seo';
 import { DevelopmentPage } from '@/features/development/DevelopmentPage';
 
@@ -8,5 +9,10 @@ export const metadata = pageMetadata(
 );
 
 export default function Page() {
-  return <DevelopmentPage />;
+  return (
+    <>
+      <DevelopmentPage />
+      <ContactSection variant="development" />
+    </>
+  );
 }

@@ -1,15 +1,12 @@
 import { createHash } from 'node:crypto';
 import { validatePhone } from './phone.ts';
 
-const plans = {
-  start: 'Лендінг',
-  business: 'Сайт компанії',
-  corporate: 'Корпоративний сайт / каталог',
-  commerce: 'Магазин / сервіс / кабінет',
-  'brand-site': 'Бренд + сайт',
-  custom: 'Допоможіть обрати',
-  branding: 'Брендинг',
-};
+import { contactOptions } from './contact-options.ts';
+const plans = Object.fromEntries(
+  Object.values(contactOptions)
+    .flat()
+    .map(({ value, title }) => [value, title]),
+);
 const invalidControls = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/;
 export function validateContact(input: unknown) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
@@ -146,7 +143,7 @@ export function createContactHandler(options: {
       `Ім’я: ${data.name}`,
       `Контакт: ${data.phone}`,
       `Email: ${data.email || 'Не вказано'}`,
-      `${data.plan === 'branding' ? 'Послуга' : 'Формат'}: ${plans[data.plan]}`,
+      `Послуга / формат: ${plans[data.plan]}`,
       '',
       'Деталі:',
       data.message || 'Не вказано',

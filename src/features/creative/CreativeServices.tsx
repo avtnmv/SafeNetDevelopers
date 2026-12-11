@@ -57,7 +57,9 @@ export function CreativeServices() {
       />
       <div className={s.serviceMobile}>
         {services.map((service, i) =>
-          service.href === '/development' || service.href === '/branding' ? (
+          service.href === '/development' ||
+          service.href === '/branding' ||
+          service.href === '/graphic-design' ? (
             <AnchorLink key={service.title} href={service.href} className={s.servicePageLink}>
               {service.title}
               <span>Дізнатися більше</span>
@@ -94,7 +96,9 @@ export function CreativeServices() {
               aria-controls={`creative-service-${i}`}
               tabIndex={active === i ? 0 : -1}
               onClick={() =>
-                service.href === '/development' || service.href === '/branding'
+                service.href === '/development' ||
+                service.href === '/branding' ||
+                service.href === '/graphic-design'
                   ? router.push(service.href)
                   : setActive(i)
               }

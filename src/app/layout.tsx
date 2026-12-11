@@ -4,7 +4,6 @@ import 'lenis/dist/lenis.css';
 import { ScrollExperience } from '@/components/motion/ScrollExperience';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { ContactSection } from '@/features/contact/ContactSection';
 import { site } from '@/config/site';
 import { socialImage } from '@/lib/seo';
 import '@/styles/globals.scss';
@@ -62,7 +61,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main" tabIndex={-1} data-anchor-target>
           {children}
-          <ContactSection />
         </main>
         <Footer />
       </body>
