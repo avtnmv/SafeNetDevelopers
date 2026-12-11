@@ -1,0 +1,21 @@
+.text {
+  p {
+    margin: 0;
+  }
+  p + p {
+    margin-top: 24px;
+  }
+}
+.word {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(to right, var(--ink) var(--fill, 100%), #727272 var(--fill, 100%));
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .word {
+    color: var(--ink);
+    background: none;
+  }
+}

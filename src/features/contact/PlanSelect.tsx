@@ -2,11 +2,19 @@
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import { useEffect, useRef, useState } from 'react';
 import s from './PlanSelect.module.scss';
-import { contactOptions, contactCopy, type ContactVariant } from '@/lib/contact-options';
-export function PlanSelect({ variant = 'general' }: { variant?: ContactVariant }) {
-  const options = contactOptions[variant];
-  const copy = contactCopy[variant];
-  const [value, setValue] = useState(variant === 'graphic' ? 'graphic-help' : 'custom');
+import type { ContactOption } from '@/lib/contact-options';
+export function PlanSelect({
+  options,
+  label,
+  legend,
+}: {
+  options: ContactOption[];
+  label: string;
+  legend: string;
+}) {
+  const [value, setValue] = useState(
+    options.find((option) => option.value.endsWith('-help'))?.value ?? 'custom',
+  );
   const details = useRef<HTMLDetailsElement>(null);
   const selected = options.find((option) => option.value === value)!;
   useEffect(() => {
@@ -27,7 +35,7 @@ export function PlanSelect({ variant = 'general' }: { variant?: ContactVariant }
   }, [options]);
   return (
     <div className={s.field}>
-      <span id="contact-plan-label">{copy.label}</span>
+      <span id="contact-plan-label">{label}</span>
       <details
         ref={details}
         className={s.select}
@@ -48,7 +56,7 @@ export function PlanSelect({ variant = 'general' }: { variant?: ContactVariant }
           </svg>
         </summary>
         <fieldset className={s.options} data-scroll-native>
-          <legend>{copy.legend}</legend>
+          <legend>{legend}</legend>
           {options.map((option) => (
             <label key={option.value} className={s.option}>
               <input

@@ -186,3 +186,26 @@ test('new website formats are accepted and delivered with the qualification deta
     assert.ok(sent.includes('Послуга / формат:'));
   }
 });
+
+test('content production requests deliver the selected task without accepting unknown options', async () => {
+  for (const plan of [
+    'content-strategy',
+    'content-editing',
+    'content-ads',
+    'content-repurpose',
+    'content-ai',
+    'content-monthly',
+    'content-help',
+  ])
+    assert.ok(validateContact({ ...valid(), plan }), plan);
+  assert.equal(validateContact({ ...valid(), plan: 'content-unknown' }), null);
+  let delivered;
+  const handler = setup(async (_url, init) => {
+    delivered = JSON.parse(init.body).text;
+    return Response.json({ ok: true });
+  });
+  const payload = { ...valid(), plan: 'content-monthly', message: 'Серія Reels для бренду' };
+  assert.equal((await handler(request(payload))).status, 200);
+  assert.match(delivered, /Послуга \/ формат: Контент-пакет на місяць/);
+  assert.ok(delivered.includes(payload.message));
+});

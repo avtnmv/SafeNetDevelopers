@@ -1,4 +1,4 @@
-export type ContactVariant = 'general' | 'web' | 'development' | 'graphic';
+export type ContactVariant = 'general' | 'web' | 'development' | 'graphic' | 'production';
 export type ContactOption = { value: string; title: string; detail: string; price: string | null };
 const help: ContactOption = {
   value: 'custom',
@@ -80,6 +80,50 @@ export const contactOptions: Record<ContactVariant, ContactOption[]> = {
       price: null,
     },
   ],
+  production: [
+    {
+      value: 'content-strategy',
+      title: 'Стратегія та сценарії',
+      detail: 'Контент-план, ідеї та розкадрування',
+      price: null,
+    },
+    {
+      value: 'content-editing',
+      title: 'Монтаж відео',
+      detail: 'Reels, YouTube, подкасти та інтерв’ю',
+      price: null,
+    },
+    {
+      value: 'content-ads',
+      title: 'Рекламні відеокреативи',
+      detail: 'UGC, Meta Ads і варіанти для тестів',
+      price: null,
+    },
+    {
+      value: 'content-repurpose',
+      title: 'Короткі ролики з довгого відео',
+      detail: 'Відбір фрагментів, кадрування та субтитри',
+      price: null,
+    },
+    {
+      value: 'content-ai',
+      title: 'AI-відео та локалізація',
+      detail: 'Аватари, озвучення й мовні версії',
+      price: null,
+    },
+    {
+      value: 'content-monthly',
+      title: 'Контент-пакет на місяць',
+      detail: 'План, сценарії, монтаж та адаптації',
+      price: null,
+    },
+    {
+      value: 'content-help',
+      title: 'Допоможіть обрати формат',
+      detail: 'Визначимо, який контент потрібен бізнесу',
+      price: null,
+    },
+  ],
   development: [
     {
       value: 'development',
@@ -145,6 +189,15 @@ export const contactCopy = {
       'Що створюємо, для яких каналів і на коли? Можна додати посилання на ваш бренд або референси.',
     benefit: 'Уточнимо задачу, формати й матеріали, які вже має ваш бренд.',
     next: 'Погодимо перелік макетів, строки, вартість і раунди правок до початку роботи.',
+  },
+  production: {
+    heading: 'Обговоримо ваш контент',
+    label: 'Що плануєте створити?',
+    legend: 'Оберіть задачу з контенту',
+    placeholder:
+      'Для якого бренду й каналу потрібен контент? Розкажіть про ідею, матеріали та бажані строки.',
+    benefit: 'Уточнимо аудиторію, канали й матеріали, які вже маєте. Допоможемо визначити формат.',
+    next: 'Погодимо кількість і тривалість роликів, версії, строки, вартість і раунди правок.',
   },
   development: {
     heading: 'Обговоримо вашу розробку за 15 хвилин',

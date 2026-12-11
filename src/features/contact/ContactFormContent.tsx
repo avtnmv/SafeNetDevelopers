@@ -2,7 +2,7 @@ import s from './Contact.module.scss';
 import { WebsiteQuestions } from './WebsiteQuestions';
 import { PhoneInput } from './PhoneInput';
 import { PlanSelect } from './PlanSelect';
-import { contactCopy, type ContactVariant } from '@/lib/contact-options';
+import { contactCopy, contactOptions, type ContactVariant } from '@/lib/contact-options';
 export function ContactFormContent({ variant = 'general' }: { variant?: ContactVariant }) {
   const copy = contactCopy[variant];
   return (
@@ -26,7 +26,12 @@ export function ContactFormContent({ variant = 'general' }: { variant?: ContactV
             maxLength={254}
           />
         </label>
-        <PlanSelect variant={variant} />
+        <PlanSelect
+          key={variant}
+          options={contactOptions[variant]}
+          label={copy.label}
+          legend={copy.legend}
+        />
         {variant === 'web' && <WebsiteQuestions />}
         <label htmlFor="contact-message">
           Деталі (необов’язково)

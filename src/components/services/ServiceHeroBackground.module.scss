@@ -24,6 +24,7 @@
   background-size: 160px 160px;
 }
 .shade {
-  background: radial-gradient(ellipse at center, rgb(3 2 7 / 48%), transparent 75%),
+  background:
+    radial-gradient(ellipse at center, rgb(3 2 7 / 48%), transparent 75%),
     linear-gradient(rgb(0 0 0 / 15%), transparent 25%, rgb(0 0 0 / 20%));
 }
