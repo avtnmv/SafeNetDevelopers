@@ -1,3 +1,4 @@
+import { ServicePromo } from '@/components/services/ServicePromo';
 import { AnchorLink } from '@/components/navigation/AnchorLink';
 import { CreativeHeading } from '@/features/creative/CreativeHeading';
 import { Faq } from '@/features/home/Faq';
@@ -164,19 +165,14 @@ export function GraphicDesignPage() {
             </AnchorLink>
           </article>
         </div>
-        <div className={s.related}>
-          <div>
-            <span>Потрібно створити логотип або фірмовий стиль?</span>
-            <p>
-              Це окремий напрям — брендинг. Для замовлення графічних матеріалів готовий брендбук не
-              обов’язковий.
-            </p>
-          </div>
-          <div className={s.relatedLinks}>
-            <AnchorLink href="/branding">Дізнатися про брендинг</AnchorLink>
-          </div>
-        </div>
       </section>
+      <ServicePromo
+        id="graphic-branding-title"
+        title="Потрібно створити логотип або фірмовий стиль?"
+        description="Це окремий напрям — брендинг. Для замовлення графічних матеріалів готовий брендбук не обов’язковий."
+        href="/branding"
+        buttonLabel="Дізнатися про брендинг"
+      />
       <Faq
         title="Запитання перед стартом"
         description={null}

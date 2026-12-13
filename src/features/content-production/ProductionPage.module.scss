@@ -94,7 +94,9 @@
 }
 .service {
   border-top: 1px solid #d6d6d6;
-  h3 { margin: 0; }
+  h3 {
+    margin: 0;
+  }
 }
 .serviceTrigger {
   width: 100%;
@@ -113,14 +115,19 @@
   font-weight: 500;
   letter-spacing: -0.045em;
   cursor: pointer;
-  transition: color 700ms ease-in-out, transform 900ms cubic-bezier(0.4, 0, 0.2, 1), padding-bottom 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    color 700ms ease-in-out,
+    transform 900ms cubic-bezier(0.4, 0, 0.2, 1),
+    padding-bottom 900ms cubic-bezier(0.4, 0, 0.2, 1);
   &:focus-visible {
     outline: 2px solid #302168;
     outline-offset: -2px;
     border-radius: 4px;
   }
 }
-.serviceNumber { font-variant-numeric: tabular-nums; }
+.serviceNumber {
+  font-variant-numeric: tabular-nums;
+}
 .servicePlus {
   display: grid;
   place-items: center;
@@ -130,17 +137,28 @@
   background: #e8e8e8;
   opacity: 0;
   transform: scale(0.85) rotate(-45deg);
-  transition: opacity 700ms ease-in-out, transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
-  svg { width: 22px; height: 22px; }
+  transition:
+    opacity 700ms ease-in-out,
+    transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  svg {
+    width: 22px;
+    height: 22px;
+  }
 }
 .servicePanel {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
-  transition: grid-template-rows 900ms cubic-bezier(0.4, 0, 0.2, 1), opacity 700ms ease-in-out, visibility 900ms;
+  transition:
+    grid-template-rows 900ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 700ms ease-in-out,
+    visibility 900ms;
 }
-.servicePanelClip { min-height: 0; overflow: hidden; }
+.servicePanelClip {
+  min-height: 0;
+  overflow: hidden;
+}
 .servicePanel .serviceBody {
   margin-left: calc(15% + 24px);
   max-width: 760px;
@@ -150,9 +168,19 @@
   color: #c9c9c9;
 }
 .service[data-open='true'] {
-  .serviceTrigger { transform: translateY(-24px); padding-bottom: 8px; }
-  .servicePlus { opacity: 1; transform: scale(1) rotate(0deg); }
-  .servicePanel { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+  .serviceTrigger {
+    transform: translateY(-24px);
+    padding-bottom: 8px;
+  }
+  .servicePlus {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  .servicePanel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
 }
 .number {
   font-size: 14px;
@@ -217,23 +245,6 @@
     color: var(--muted);
   }
 }
-.related {
-  margin: 0 var(--gutter);
-  padding: 28px 0;
-  border-top: 1px solid #d6d6d6;
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  font-size: 18px;
-  line-height: 1.5;
-  p {
-    color: var(--muted);
-  }
-  a {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-}
 @media (max-width: 1100px) {
   .heroBottom {
     grid-template-columns: 1fr;
@@ -266,7 +277,7 @@
   }
   .situations,
   .services,
-    .process {
+  .process {
     padding-block: 64px;
   }
   .situations {
@@ -282,9 +293,20 @@
     padding: 32px 0;
     font-size: 24px;
   }
-  .servicePlus { width: 32px; height: 32px; opacity: 1; transform: none; }
-  .servicePanel .serviceBody { margin-left: 44px; padding: 0 0 32px; }
-  .service[data-open='true'] .serviceTrigger { transform: translateY(-12px); padding-bottom: 20px; }
+  .servicePlus {
+    width: 32px;
+    height: 32px;
+    opacity: 1;
+    transform: none;
+  }
+  .servicePanel .serviceBody {
+    margin-left: 44px;
+    padding: 0 0 32px;
+  }
+  .service[data-open='true'] .serviceTrigger {
+    transform: translateY(-12px);
+    padding-bottom: 20px;
+  }
   .serviceBody {
     grid-column: 2;
     p {
@@ -301,16 +323,18 @@
   .process h2 {
     margin-bottom: 32px;
   }
-  .related {
-    flex-direction: column;
-    gap: 12px;
-    font-size: 16px;
-  }
 }
 
 @media (hover: none) {
-  .servicePlus { opacity: 1; transform: none; }
+  .servicePlus {
+    opacity: 1;
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .serviceTrigger, .servicePlus, .servicePanel { transition: none; }
+  .serviceTrigger,
+  .servicePlus,
+  .servicePanel {
+    transition: none;
+  }
 }

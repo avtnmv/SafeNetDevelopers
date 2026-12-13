@@ -1,3 +1,4 @@
+import { ServicePromo } from '@/components/services/ServicePromo';
 import { AnchorLink } from '@/components/navigation/AnchorLink';
 import { CreativeHeading } from '@/features/creative/CreativeHeading';
 import { ContactSection } from '@/features/contact/ContactSection';
@@ -37,7 +38,6 @@ export function ContentProductionPage() {
               Що ми робимо
             </AnchorLink>
           </div>
-
         </div>
       </section>
 
@@ -52,10 +52,12 @@ export function ContentProductionPage() {
       </section>
 
       <ProductionFlow />
-      <div className={s.related}>
-        <p>Потрібні обкладинки, банери або оформлення соцмереж?</p>
-        <AnchorLink href="/graphic-design">Переглянути графічний дизайн</AnchorLink>
-      </div>
+      <ServicePromo
+        id="production-design-title"
+        title="Потрібні обкладинки, банери або оформлення соцмереж?"
+        href="/graphic-design"
+        buttonLabel="Переглянути графічний дизайн"
+      />
       <Faq items={productionFaq} title="Перед початком роботи" description={null} />
       <ContactSection variant="production" />
     </div>
