@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Disclosure } from '@/components/ui/Disclosure';
 import { AnchorLink } from '@/components/navigation/AnchorLink';
 import { CreativeHeading } from './CreativeHeading';
@@ -47,7 +46,6 @@ function ServiceContent({ service }: { service: (typeof services)[number] }) {
 
 export function CreativeServices() {
   const [active, setActive] = useState(0);
-  const router = useRouter();
   return (
     <section className={s.services} id="creative-services" tabIndex={-1} data-anchor-target>
       <CreativeHeading
@@ -57,7 +55,7 @@ export function CreativeServices() {
       />
       <div className={s.serviceMobile}>
         {services.map((service, i) =>
-          service.href && service.href !== '/web-development' ? (
+          service.href ? (
             <AnchorLink key={service.title} href={service.href} className={s.servicePageLink}>
               {service.title}
               <span>Дізнатися більше</span>
@@ -78,53 +76,26 @@ export function CreativeServices() {
         )}
       </div>
       <div className={s.serviceGrid}>
-        <div
-          className={s.serviceTabs}
-          role="tablist"
-          aria-label="Послуги"
-          aria-orientation="vertical"
-        >
+        <nav className={s.serviceTabs} aria-label="Послуги">
           {services.map((service, i) => (
-            <button
+            <AnchorLink
               key={service.title}
               id={`creative-service-tab-${i}`}
-              role="tab"
-              type="button"
-              aria-selected={active === i}
-              aria-controls={`creative-service-${i}`}
-              tabIndex={active === i ? 0 : -1}
-              onClick={() =>
-                service.href && service.href !== '/web-development'
-                  ? router.push(service.href)
-                  : setActive(i)
-              }
-              onMouseEnter={() => {
-                if (window.matchMedia('(hover: hover)').matches) setActive(i);
-              }}
-              onKeyDown={(event) => {
-                let next = i;
-                if (event.key === 'ArrowDown') next = (i + 1) % services.length;
-                else if (event.key === 'ArrowUp')
-                  next = (i + services.length - 1) % services.length;
-                else if (event.key === 'Home') next = 0;
-                else if (event.key === 'End') next = services.length - 1;
-                else return;
-                event.preventDefault();
-                setActive(next);
-                document.getElementById(`creative-service-tab-${next}`)?.focus();
-              }}
+              href={service.href ?? '#contact'}
+              data-active={active === i}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
             >
               {service.title}
               <span aria-hidden="true">{active === i ? '−' : '+'}</span>
-            </button>
+            </AnchorLink>
           ))}
-        </div>
+        </nav>
         <div className={s.servicePanels}>
           {services.map((service, i) => (
             <article
               key={service.title}
               id={`creative-service-${i}`}
-              role="tabpanel"
               aria-labelledby={`creative-service-tab-${i}`}
               hidden={active !== i}
               tabIndex={0}

@@ -1,50 +1,58 @@
 import s from './Contact.module.scss';
-import { WebsiteQuestions } from './WebsiteQuestions';
 import { PhoneInput } from './PhoneInput';
-import { PlanSelect } from './PlanSelect';
-import { contactCopy, contactOptions, type ContactVariant } from '@/lib/contact-options';
+import { ContactPlan } from './ContactPlan';
+import { contactCopy, type ContactVariant } from '@/lib/contact-options';
 export function ContactFormContent({ variant = 'general' }: { variant?: ContactVariant }) {
   const copy = contactCopy[variant];
+  const contactChoice = variant === 'graphic' || variant === 'production';
   return (
     <>
-      <div className={s.formHeading}>
-        <h3>{copy.heading}</h3>
-      </div>
+      {!contactChoice && (
+        <div className={s.formHeading}>
+          <h3>{copy.heading}</h3>
+        </div>
+      )}
+      {contactChoice && (
+        <p id="contact-choice-hint" className={s.contactHint}>
+          Залиште телефон або email — достатньо одного способу зв’язку.
+        </p>
+      )}
       <div className={s.fields}>
         <label htmlFor="contact-name">
           Ваше ім’я*
           <input id="contact-name" name="name" autoComplete="name" required maxLength={120} />
         </label>
-        <PhoneInput />
+        <PhoneInput required={!contactChoice} />
         <label htmlFor="contact-email">
-          Електронна пошта (необов’язково)
+          {contactChoice ? 'Електронна пошта' : 'Електронна пошта (необов’язково)'}
           <input
             id="contact-email"
             name="email"
             autoComplete="email"
             type="email"
+            aria-describedby={contactChoice ? 'contact-choice-hint' : undefined}
             maxLength={254}
           />
         </label>
-        <PlanSelect
-          key={variant}
-          options={contactOptions[variant]}
-          label={copy.label}
-          legend={copy.legend}
-        />
-        {variant === 'web' && <WebsiteQuestions />}
+        <ContactPlan variant={variant} />
         <label htmlFor="contact-message">
           Деталі (необов’язково)
           <textarea
             id="contact-message"
             name="message"
             rows={2}
-            maxLength={variant === 'web' ? 800 : 2500}
+            maxLength={2500}
             placeholder={copy.placeholder}
           />
         </label>
       </div>
-      <button type="submit">Надіслати заявку</button>
+      <button type="submit">
+        {variant === 'production'
+          ? 'Обговорити задачу'
+          : contactChoice
+            ? 'Надіслати запит'
+            : 'Надіслати заявку'}
+      </button>
       <p className={s.consent}>
         Надсилаючи форму, ви погоджуєтесь з{' '}
         <a href="/legal/terms-of-service">умовами використання</a> та{' '}

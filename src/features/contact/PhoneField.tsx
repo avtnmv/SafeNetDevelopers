@@ -11,7 +11,7 @@ const fallback: Country = {
   prefix: '0',
   example: '50 123 4567',
 };
-export default function PhoneField() {
+export default function PhoneField({ required = true }: { required?: boolean }) {
   const [countries, setCountries] = useState<Country[]>([fallback]);
   const [country, setCountry] = useState('UA');
   const [value, setValue] = useState('');
@@ -64,7 +64,7 @@ export default function PhoneField() {
   return (
     <div className={s.field}>
       <label className={s.label} htmlFor="contact-phone">
-        Телефон*
+        {required ? 'Телефон*' : 'Телефон'}
       </label>
       <div className={s.control} data-invalid={Boolean(error)}>
         <CountryPicker
@@ -87,7 +87,7 @@ export default function PhoneField() {
           type="tel"
           inputMode="tel"
           autoComplete="tel-national"
-          required
+          required={required}
           value={value}
           maxLength={selected.max}
           placeholder={selected.example}

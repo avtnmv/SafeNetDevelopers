@@ -190,6 +190,7 @@ test('new website formats are accepted and delivered with the qualification deta
 test('content production requests deliver the selected task without accepting unknown options', async () => {
   for (const plan of [
     'content-strategy',
+    'content-scripts',
     'content-editing',
     'content-ads',
     'content-repurpose',
@@ -206,6 +207,51 @@ test('content production requests deliver the selected task without accepting un
   });
   const payload = { ...valid(), plan: 'content-monthly', message: 'Серія Reels для бренду' };
   assert.equal((await handler(request(payload))).status, 200);
-  assert.match(delivered, /Послуга \/ формат: Контент-пакет на місяць/);
+  assert.match(delivered, /Послуга \/ формат: Контент на місяць/);
+  assert.ok(delivered.includes(payload.message));
+  assert.match(delivered, /Джерело: Контент-продакшн/);
+});
+
+test('graphic inquiries require one valid contact and keep phone mandatory elsewhere', () => {
+  const graphic = { ...valid(), plan: 'graphic-help', phone: '', email: '' };
+  assert.equal(validateContact(graphic), null);
+  assert.ok(validateContact({ ...graphic, email: 'design@example.com' }));
+  assert.ok(validateContact({ ...graphic, phone: '+380671234567' }));
+  assert.equal(validateContact({ ...graphic, email: 'bad' }), null);
+  assert.equal(validateContact({ ...graphic, email: 'design@example.com', phone: 'bad' }), null);
+  assert.equal(validateContact({ ...valid(), phone: '', email: 'design@example.com' }), null);
+});
+
+test('email-only graphic inquiry delivers email through existing handler', async () => {
+  let delivered;
+  const handler = setup(async (_url, init) => {
+    delivered = JSON.parse(init.body).text;
+    return Response.json({ ok: true });
+  });
+  const data = { ...valid(), plan: 'graphic-help', phone: '', email: 'design@example.com' };
+  assert.equal((await handler(request(data))).status, 200);
+  assert.match(delivered, /Email: design@example.com/);
+  assert.match(delivered, /Телефон: Не вказано/);
+});
+
+test('production accepts email-only inquiries and preserves material links and source', async () => {
+  const payload = {
+    ...valid(),
+    plan: 'content-scripts',
+    phone: '',
+    email: 'video@example.com',
+    message: 'Сценарій\nМатеріали: https://example.com/brief',
+  };
+  assert.equal(validateContact({ ...payload, email: '' }), null);
+  assert.equal(validateContact({ ...payload, email: 'invalid' }), null);
+  assert.equal(validateContact({ ...payload, phone: 'invalid' }), null);
+  let delivered;
+  const handler = setup(async (_url, init) => {
+    delivered = JSON.parse(init.body).text;
+    return Response.json({ ok: true });
+  });
+  assert.equal((await handler(request(payload))).status, 200);
+  assert.match(delivered, /Джерело: Контент-продакшн/);
+  assert.match(delivered, /Email: video@example.com/);
   assert.ok(delivered.includes(payload.message));
 });

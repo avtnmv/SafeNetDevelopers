@@ -103,18 +103,6 @@
   aspect-ratio: 1;
   position: relative;
   min-width: 0;
-  border: 1px solid #ffffff18;
-  background: radial-gradient(ellipse at 50% 40%, #373737, #181818 70%);
-  border-radius: 16px;
-}
-.boardLabel {
-  display: flex;
-  justify-content: space-between;
-  position: absolute;
-  inset: 18px 18px auto;
-  font-size: 8px;
-  letter-spacing: 0.08em;
-  color: #aaa;
 }
 .poster {
   position: absolute;
@@ -231,22 +219,16 @@
   align-items: flex-start;
 }
 .showcase {
-  padding: 0 var(--gutter) 20px;
+  padding: 110px var(--gutter) 20px;
 }
 .showcaseHeader {
-  display: flex;
-  gap: 20px;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 48px;
+  text-align: center;
   h2 {
-    font-size: 22px;
+    font-size: clamp(36px, 4.7vw, 88px);
+    line-height: 1.04;
     font-weight: 500;
-    letter-spacing: -0.04em;
-  }
-  p {
-    font-size: 12px;
-    color: var(--muted);
+    letter-spacing: -0.065em;
   }
 }
 .showcaseGrid {
@@ -795,8 +777,8 @@
     gap: 8px;
     align-items: start;
   }
-  .showcaseHeader h2 {
-    font-size: 20px;
+  .showcase {
+    padding-top: 72px;
   }
   .showcaseGrid {
     grid-template-columns: 1fr;
@@ -951,6 +933,160 @@
   }
   .poster,
   .miniPoster {
+    transition: none;
+  }
+}
+
+.situations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 100px var(--gutter);
+  h2 {
+    font-size: clamp(36px, 4.6vw, 78px);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+    max-width: 560px;
+  }
+  article {
+    border-top: 1px solid var(--design-border);
+    padding: 24px 0;
+  }
+  h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 12px;
+    max-width: 520px;
+  }
+}
+.workCaption {
+  display: grid;
+  grid-template-columns: 1fr 1.16fr;
+  gap: 32px;
+  padding-top: 28px;
+  h3 {
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+  }
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 24px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  dt {
+    font-weight: 500;
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+}
+.processHeading h2 {
+  max-width: 900px;
+}
+.steps p {
+  color: var(--inverse-muted);
+  margin-bottom: 0;
+}
+@media (max-width: 809px) {
+  .situations {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 60px;
+  }
+  .workCaption {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .workCaption dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .showcaseHeader {
+    align-items: start;
+  }
+}
+
+// Keep the existing columns; reveal the right-hand content on desktop only.
+@media (min-width: 810px) and (hover: hover) and (pointer: fine) {
+  .serviceRow {
+    .number {
+      padding-top: 0;
+      color: var(--ink);
+      font-size: clamp(28px, 3.3vw, 56px);
+      line-height: 1.08;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+    }
+    h3,
+    .number {
+      transition:
+        color 700ms ease-in-out,
+        transform 900ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    &:focus-visible {
+      outline: 2px solid #302168;
+      outline-offset: 4px;
+    }
+  }
+  .serviceDetails {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      grid-template-rows 900ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 700ms ease-in-out,
+      transform 900ms cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 900ms;
+  }
+  .serviceDetailsClip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .serviceList:has(.serviceRow:hover, .serviceRow:focus-visible)
+    .serviceRow:not(:hover):not(:focus-visible) {
+    h3,
+    .number {
+      color: #c9c9c9;
+    }
+  }
+  .serviceRow:hover,
+  .serviceRow:focus-visible {
+    h3,
+    .number {
+      transform: translateY(-24px);
+    }
+    .serviceDetails {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .serviceRow h3,
+  .serviceRow .number,
+  .serviceDetails {
     transition: none;
   }
 }

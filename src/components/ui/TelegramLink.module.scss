@@ -34,3 +34,9 @@
   z-index: 29;
   box-shadow: 0 6px 25px #0003;
 }
+
+// Keep the floating shortcut clear of the graphic-design inquiry form.
+:global(html[data-graphic-contact-active]) .floating {
+  visibility: hidden;
+  pointer-events: none;
+}

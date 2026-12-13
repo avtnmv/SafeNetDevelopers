@@ -1,51 +1,59 @@
 'use client';
-import { lazy, Suspense, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import s from './Contact.module.scss';
 const ContactSuccess = lazy(() =>
   import('./ContactSuccess').then((module) => ({ default: module.ContactSuccess })),
 );
-export function ContactForm({ children }: { children: ReactNode }) {
+export function ContactForm({
+  children,
+  contactChoice = false,
+}: {
+  children: ReactNode;
+  contactChoice?: boolean;
+}) {
   const [status, setStatus] = useState('');
   const [pending, setPending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const busy = useRef(false);
   const requestId = useRef('');
+  useEffect(() => {
+    if (!contactChoice) return;
+    const section = formRef.current?.closest('section');
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      document.documentElement.toggleAttribute('data-graphic-contact-active', entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      document.documentElement.removeAttribute('data-graphic-contact-active');
+    };
+  }, [contactChoice]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy.current || submitted) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (data.get('plan') === 'branding') {
-      data.set(
-        'message',
-        `Брендинг · ${data.get('brandingTask') || ''}\n${data.get('message') || ''}`,
-      );
-    }
-    if (data.has('budget')) {
-      const questions = [
-        ['businessContext', 'Бізнес та аудиторія'],
-        ['existingSite', 'Поточний сайт'],
-        ['siteGoal', 'Задача'],
-        ['siteScope', 'Функції та обсяг'],
-        ['budget', 'Бюджет'],
-        ['launchContext', 'Запуск і погодження'],
-      ];
-      data.set(
-        'message',
-        [
-          ...questions.map(([key, label]) => `${label}: ${data.get(key) || 'Не вказано'}`),
-          `Додатково: ${data.get('message') || 'Не вказано'}`,
-        ].join('\n'),
-      );
-    }
     busy.current = true;
     setPending(true);
-    setStatus('Перевіряємо номер…');
+    setStatus('Перевіряємо контактні дані…');
     requestId.current ||= crypto.randomUUID();
     try {
       const { validatePhone } = await import('@/lib/phone');
-      if (!validatePhone(data.get('phone'), data.get('country'))) {
+      const phone = String(data.get('phone') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      if (contactChoice && !phone && !email) {
+        setStatus('Вкажіть телефон або електронну пошту.');
+        form.querySelector<HTMLInputElement>('[name="phone"]')?.focus();
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('Введіть коректну електронну пошту.');
+        form.querySelector<HTMLInputElement>('[name="email"]')?.focus();
+        return;
+      }
+      if ((!contactChoice || phone) && !validatePhone(phone, data.get('country'))) {
         setStatus('Введіть коректний номер для обраної країни.');
         return;
       }

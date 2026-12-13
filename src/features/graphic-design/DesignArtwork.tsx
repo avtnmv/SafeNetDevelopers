@@ -27,10 +27,6 @@ export function DesignArtwork({ kind }: { kind: 'hero' | 'social' | 'slides' | '
   if (kind === 'hero')
     return (
       <div className={s.artboard} aria-hidden="true">
-        <div className={s.boardLabel}>
-          <span>SAFENET / DESIGN STUDIO</span>
-          <span>01 — 06</span>
-        </div>
         <div className={s.poster}>
           <span className={s.micro}>ВІЗУАЛЬНА КОМУНІКАЦІЯ / 01</span>
           <strong>

@@ -1,15 +1,13 @@
 import { AnchorLink } from '@/components/navigation/AnchorLink';
-import { ArrowUpRight } from '@/components/ui/ArrowUpRight';
 import { CreativeHeading } from '@/features/creative/CreativeHeading';
 import { Faq } from '@/features/home/Faq';
 import { ContactSection } from '@/features/contact/ContactSection';
-import { DesignArtwork, DesignMark } from './DesignArtwork';
+import { WorkCarousel } from './WorkCarousel';
+import { GraphicHeroPhones } from './GraphicHeroPhones';
 import { designServices, designProcess, designFaq } from './data';
 import c from '@/features/creative/Creative.module.scss';
 import s from './GraphicDesign.module.scss';
 import { ServiceHeroBackground } from '@/components/services/ServiceHeroBackground';
-import { ServiceBadges } from '@/components/services/ServiceBadges';
-import { ScrollFillText } from '@/components/services/ScrollFillText';
 import m from '@/components/services/ServiceMotion.module.scss';
 
 export function GraphicDesignPage() {
@@ -24,7 +22,6 @@ export function GraphicDesignPage() {
         </nav>
         <div className={s.heroGrid}>
           <div className={`${s.heroCopy} ${m.enter}`}>
-            <p className={s.eyebrow}>Графічний дизайн для бізнесу</p>
             <h1 id="graphic-title">
               Вас мають
               <br />
@@ -33,100 +30,56 @@ export function GraphicDesignPage() {
               <span>І запам’ятати.</span>
             </h1>
             <p className={s.heroDescription}>
-              Від Instagram-профілю до рекламної кампанії. Створюємо дизайн, який об’єднує всі точки
-              контакту з вашим брендом.
+              Рекламні креативи, соцмережі, презентації та друковані матеріали. Для окремої задачі
+              або регулярної роботи з вашим брендом.
             </p>
             <div className={s.actions}>
               <AnchorLink href="#contact" className={c.lightButton}>
-                Обговорити дизайн <ArrowUpRight />
+                Обговорити дизайн
               </AnchorLink>
-              <AnchorLink href="#design-services" className={s.secondary}>
-                Що ми створюємо
+              <AnchorLink href="#design-work" className={s.secondary}>
+                Переглянути роботи
               </AnchorLink>
             </div>
           </div>
           <div className={m.visual}>
-            <DesignArtwork kind="hero" />
-            <ServiceBadges
-              items={[
-                { label: 'Соцмережі', icon: 'frame' },
-                { label: 'Рекламні креативи', icon: 'spark' },
-                { label: 'Презентації', icon: 'slides' },
-              ]}
-            />
+            <GraphicHeroPhones />
           </div>
         </div>
-        <div className={s.heroFooter}>
-          <span>Один стиль. Усі формати.</span>
-          <span>Digital / Social / Print</span>
-        </div>
       </section>
 
-      <section className={s.intro} aria-labelledby="design-intro">
-        <p className={s.eyebrow}>Цілісно. Впізнавано. Доречно.</p>
-        <div>
-          <h2 id="design-intro" data-reveal="fade">
-            Ваш бізнес різний.
-            <br />
-            Ваш стиль — <span>єдиний.</span>
-          </h2>
-          <ScrollFillText
-            className={s.introText}
-            paragraphs={[
-              'Сьогодні потрібна карусель, завтра — презентація, а за тиждень — рекламний запуск. Ми допомагаємо тримати всі матеріали в одному стилі та працюємо з кожним форматом під його задачу.',
-            ]}
-          />
+      <section
+        className={s.showcase}
+        id="design-work"
+        tabIndex={-1}
+        data-anchor-target
+        aria-labelledby="design-showcase"
+      >
+        <div className={s.showcaseHeader}>
+          <h2 id="design-showcase">Приклади робіт</h2>
         </div>
-      </section>
-
-      <section className={s.showcase} aria-labelledby="design-showcase">
-        <div className={s.showcaseHeader} data-reveal="fade">
-          <h2 id="design-showcase">Одна ідея. Багато втілень.</h2>
-          <p>Концептуальні приклади форматів</p>
-        </div>
-        <div className={s.showcaseGrid}>
-          <figure className={s.wideExample} data-reveal="card">
-            <DesignArtwork kind="social" />
-            <figcaption>
-              <span>01 / Соцмережі та реклама</span>
-              <span>Впізнаваність у кожному дописі</span>
-            </figcaption>
-          </figure>
-          <figure data-reveal="card">
-            <DesignArtwork kind="slides" />
-            <figcaption>
-              <span>02 / Презентації</span>
-              <span>Ідеї, що легко зрозуміти</span>
-            </figcaption>
-          </figure>
-          <figure data-reveal="card">
-            <DesignArtwork kind="print" />
-            <figcaption>
-              <span>03 / Друковані матеріали</span>
-              <span>Стиль за межами екрана</span>
-            </figcaption>
-          </figure>
-        </div>
+        <WorkCarousel />
       </section>
 
       <section className={s.services} id="design-services" tabIndex={-1} data-anchor-target>
         <CreativeHeading
-          label="Що створюємо"
-          title="Увесь дизайн. В одній команді."
-          description="Окремий макет або комплексне оформлення — зберемо потрібний набір під ваші канали, контент і задачі."
+          title="Що створюємо для вашого бізнесу"
+          description="Окремий макет або серія матеріалів — визначимо потрібні формати під вашу задачу."
         />
-        <div>
+        <div className={s.serviceList}>
           {designServices.map((item) => (
-            <article className={s.serviceRow} key={item.number} data-reveal="fade">
+            <article className={s.serviceRow} key={item.number} data-reveal="fade" tabIndex={0}>
               <span className={s.number}>{item.number}</span>
               <h3>{item.title}</h3>
-              <div>
-                <p>{item.description}</p>
-                <ul className={s.tags}>
-                  {item.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
+              <div className={s.serviceDetails}>
+                <div className={s.serviceDetailsClip}>
+                  <p>{item.description}</p>
+                  <ul className={s.tags}>
+                    {item.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </article>
           ))}
@@ -136,12 +89,7 @@ export function GraphicDesignPage() {
       <section className={s.process} aria-labelledby="design-process">
         <div className={s.processHeading} data-reveal="fade">
           <p className={s.eyebrow}>Як працюємо</p>
-          <h2 id="design-process">
-            Від «є задача»
-            <br />
-            до «готово до запуску».
-          </h2>
-          <DesignMark />
+          <h2 id="design-process">Від задачі до готових матеріалів</h2>
         </div>
         <div className={s.steps}>
           {designProcess.map((step, i) => (
@@ -149,75 +97,103 @@ export function GraphicDesignPage() {
               <span className={s.stepNumber}>0{i + 1}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
-              <span className={s.stepNote}>{step.note}</span>
             </article>
           ))}
         </div>
       </section>
 
-      <section className={s.collaboration} aria-labelledby="design-collaboration">
+      <section className={s.situations} aria-labelledby="design-intro">
+        <h2 id="design-intro">Коли потрібен дизайн</h2>
+        <div>
+          {[
+            ['Готуєте запуск', 'Потрібні креативи, банери та презентація з узгодженою подачею.'],
+            [
+              'Матеріали виглядають по-різному',
+              'Треба привести соцмережі, рекламу й документи до спільного стилю.',
+            ],
+            [
+              'Задачі виникають щотижня',
+              'Потрібна команда, яка працюватиме з вашим брендом регулярно.',
+            ],
+          ].map(([title, text]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={s.collaboration} aria-label="Формати співпраці">
         <CreativeHeading
           label="Формати співпраці"
           title="Одна задача чи постійна підтримка?"
-          description="Працюємо в зручному для вас ритмі. Склад робіт, строки, вартість і кількість раундів правок погоджуємо до старту."
+          description="Обсяг робіт, строки, вартість і раунди правок погоджуємо до старту."
         />
         <div className={s.collaborationGrid}>
           <article data-reveal="card">
             <span className={s.eyebrow}>01 / Проєктна робота</span>
-            <h3>
-              Потрібно тут.
-              <br />
-              Потрібно конкретно.
-            </h3>
+            <h3>Дизайн для окремої задачі</h3>
             <p>
-              Запуск, подія, презентація або серія креативів. Визначаємо задачу й доводимо матеріали
-              до готовності.
+              Один макет, презентація або комплект матеріалів для запуску. Визначаємо потрібні
+              формати й готуємо їх до використання.
             </p>
             <ul>
-              <li>Чіткий перелік макетів і форматів</li>
-              <li>Погоджені етапи та дедлайни</li>
-              <li>Підготовка файлів до використання</li>
+              <li>Погоджений перелік матеріалів</li>
+              <li>Зрозумілі етапи та строки</li>
+              <li>Файли для публікації або друку</li>
             </ul>
             <AnchorLink href="#contact" className={c.darkButton}>
-              Обговорити задачу <ArrowUpRight />
+              Обговорити задачу
             </AnchorLink>
           </article>
           <article data-reveal="card">
             <span className={s.eyebrow}>02 / Регулярна співпраця</span>
-            <h3>
-              Ваш дизайн.
-              <br />У робочому ритмі.
-            </h3>
+            <h3>Регулярна дизайн-підтримка</h3>
             <p>
-              Коли контент і рекламні матеріали потрібні постійно. Погоджуємо план, пріоритети й
-              обсяг на місяць.
+              Для команд, яким постійно потрібні нові матеріали. Погоджуємо обсяг, пріоритети та
+              порядок роботи із задачами.
             </p>
             <ul>
-              <li>Єдина стилістика всіх матеріалів</li>
-              <li>Послідовна робота з вашими задачами</li>
-              <li>Шаблони для повторюваних форматів</li>
+              <li>Робота з матеріалами вашого бренду</li>
+              <li>Узгоджений план і пріоритети</li>
+              <li>Адаптації та шаблони за домовленістю</li>
             </ul>
             <AnchorLink href="#contact" className={c.darkButton}>
-              Обговорити підтримку <ArrowUpRight />
+              Обговорити підтримку
             </AnchorLink>
           </article>
         </div>
         <div className={s.related}>
           <div>
-            <span>Потрібен фундамент для дизайну?</span>
-            <p>Назву, логотип і фірмовий стиль створюємо в межах брендингу.</p>
+            <span>Потрібно створити логотип або фірмовий стиль?</span>
+            <p>
+              Це окремий напрям — брендинг. Для замовлення графічних матеріалів готовий брендбук не
+              обов’язковий.
+            </p>
           </div>
           <div className={s.relatedLinks}>
-            <AnchorLink href="/branding">
-              Дізнатися про брендинг <ArrowUpRight />
-            </AnchorLink>
-            <AnchorLink href="/content-production">
-              Контент-продакшн <ArrowUpRight />
-            </AnchorLink>
+            <AnchorLink href="/branding">Дізнатися про брендинг</AnchorLink>
           </div>
         </div>
       </section>
-      <Faq items={designFaq} />
+      <Faq
+        title="Запитання перед стартом"
+        description={null}
+        items={designFaq.map((item) =>
+          item.question === 'Ви допоможете з текстами та зображеннями?'
+            ? {
+                ...item,
+                answer: (
+                  <>
+                    {item.answer} Для створення відеоматеріалів є окремий напрям —{' '}
+                    <AnchorLink href="/content-production">контент-продакшн</AnchorLink>.
+                  </>
+                ),
+              }
+            : item,
+        )}
+      />
       <ContactSection variant="graphic" />
     </div>
   );

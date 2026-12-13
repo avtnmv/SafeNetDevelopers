@@ -18,7 +18,6 @@ export function DevelopmentPage() {
         </nav>
         <div className={s.heroGrid}>
           <div>
-            <p className={c.eyebrow}>Розробка під ключ</p>
             <h1>
               Від вашої ідеї
               <br />

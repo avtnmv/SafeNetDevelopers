@@ -119,3 +119,33 @@
     transition: none;
   }
 }
+
+.websiteGrid {
+  .imageViewport {
+    inset: 0;
+    border-radius: var(--card-radius);
+  }
+  .caseDisclosure {
+    background: #fff;
+    > summary > span {
+      width: auto;
+      height: auto;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      transform: none;
+      svg {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        transition: transform 320ms;
+      }
+    }
+    &[open] > summary > span svg {
+      transform: rotate(90deg);
+    }
+    &[data-expanded='false'] > summary > span svg {
+      transform: none;
+    }
+  }
+}

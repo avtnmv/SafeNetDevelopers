@@ -1,11 +1,16 @@
+import type { ReactNode } from 'react';
 import { Disclosure } from '@/components/ui/Disclosure';
 import { faq } from './data';
 import s from './Faq.module.scss';
 
 export function Faq({
   items = faq,
+  title = 'Запитання',
+  description = 'Маєте запитання? Ми підготували відповіді на все, що потрібно знати про співпрацю з нами.',
 }: {
-  items?: ReadonlyArray<{ question: string; answer: string }>;
+  items?: ReadonlyArray<{ question: string; answer: ReactNode }>;
+  title?: string;
+  description?: string | null;
 }) {
   return (
     <section
@@ -16,10 +21,8 @@ export function Faq({
       className={`${s.section} ${s.faq}`}
     >
       <div>
-        <h2 id="faq-heading">Запитання</h2>
-        <p>
-          Маєте запитання? Ми підготували відповіді на все, що потрібно знати про співпрацю з нами.
-        </p>
+        <h2 id="faq-heading">{title}</h2>
+        {description && <p>{description}</p>}
       </div>
       <div>
         {items.map((item) => (

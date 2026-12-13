@@ -14,7 +14,6 @@ export function CreativeHero() {
           <HeroVideo src={assets.heroVideo} className={s.video} priority />
         </div>
         <div className={s.heroContent}>
-          <p className={s.heroLabel}>SafeNet Developers / Цифрова студія</p>
           <CreativeTypedTitle />
           <div className={s.heroBottom}>
             <p>

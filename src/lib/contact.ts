@@ -29,20 +29,34 @@ export function validateContact(input: unknown) {
       return null;
   }
   const name = (data.name as string).trim();
-  const phone = validatePhone(data.phone, data.country);
-  if (!phone) return null;
+  const rawPhone = (data.phone as string).trim();
   const email = (data.email as string).trim();
+  // These service forms support either phone or email.
+  const contactChoice = [...contactOptions.graphic, ...contactOptions.production].some(
+    (option) => option.value === data.plan,
+  );
+  const phone = rawPhone ? validatePhone(rawPhone, data.country) : '';
+  if (rawPhone && !phone) return null;
+  if (!phone && (!contactChoice || !email)) return null;
   const message = (data.message as string).trim();
   const plan = data.plan as keyof typeof plans;
   const requestId = data.requestId as string;
-  if (!name || /[\r\n]/.test(name) || /[\r\n]/.test(phone)) return null;
+  if (!name || /[\r\n]/.test(name) || /[\r\n]/.test(phone || '')) return null;
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   if (
     !Object.hasOwn(plans, plan) ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)
   )
     return null;
-  return { name, phone, email, message, plan, requestId, website: (data.website as string).trim() };
+  return {
+    name,
+    phone: phone || '',
+    email,
+    message,
+    plan,
+    requestId,
+    website: (data.website as string).trim(),
+  };
 }
 
 export function createContactHandler(options: {
@@ -110,7 +124,7 @@ export function createContactHandler(options: {
       return reply(400, 'Некоректні дані форми.');
     }
     const data = validateContact(input);
-    if (!data) return reply(400, 'Перевірте ім’я, телефон для обраної країни та інші поля.');
+    if (!data) return reply(400, 'Перевірте ім’я, контактні дані та інші поля.');
     if (data.website) return reply(200);
     if (!options.token || !options.chatId)
       return reply(503, 'Форма тимчасово недоступна. Напишіть на Info@safenet.org.ua.');
@@ -141,8 +155,11 @@ export function createContactHandler(options: {
     const text = [
       'Нова заявка · SafeNet Developers',
       `Ім’я: ${data.name}`,
-      `Контакт: ${data.phone}`,
+      `Телефон: ${data.phone || 'Не вказано'}`,
       `Email: ${data.email || 'Не вказано'}`,
+      ...(contactOptions.production.some((option) => option.value === data.plan)
+        ? ['Джерело: Контент-продакшн']
+        : []),
       `Послуга / формат: ${plans[data.plan]}`,
       '',
       'Деталі:',

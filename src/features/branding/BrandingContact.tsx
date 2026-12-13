@@ -33,25 +33,11 @@ export function BrandingContact() {
                 maxLength={254}
               />
             </label>
-            <label htmlFor="branding-task">
-              Що плануєте
-              <select
-                id="branding-task"
-                name="brandingTask"
-                defaultValue="Потрібна допомога з вибором"
-              >
-                <option>Потрібна допомога з вибором</option>
-                <option>Новий бренд</option>
-                <option>Оновлення бренду</option>
-                <option>Окремий модуль</option>
-              </select>
-            </label>
             <label htmlFor="contact-message">
-              Коротко про бізнес і задачу*
+              Деталі (необов’язково)
               <textarea
                 id="contact-message"
                 name="message"
-                required
                 rows={4}
                 maxLength={2000}
                 placeholder="Чим займаєтесь, хто ваші клієнти та що хочете створити: назву, логотип, голос бренду чи айдентику. Можна додати посилання на матеріали, побажання щодо строку й бюджету."

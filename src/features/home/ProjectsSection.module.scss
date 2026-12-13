@@ -1,5 +1,6 @@
 @use '@/styles/mixins' as *;
 .section {
+  overflow: clip;
   padding: 0 var(--gutter);
   margin-top: var(--section-space);
 }

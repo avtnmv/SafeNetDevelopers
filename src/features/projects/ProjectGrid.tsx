@@ -5,13 +5,22 @@ import Link from 'next/link';
 import { projects, type Project } from '@/lib/content';
 import { Disclosure } from '@/components/ui/Disclosure';
 import s from './Projects.module.scss';
-export function ProjectGrid({ items = projects }: { items?: Project[] }) {
+export function ProjectGrid({
+  items = projects,
+  imageRatios,
+}: {
+  items?: Project[];
+  imageRatios?: Record<string, number>;
+}) {
   return (
-    <div className={s.grid}>
+    <div className={`${s.grid} ${imageRatios ? s.websiteGrid : ''}`}>
       {items.map((project, index) =>
         project.caseSummary ? (
           <article key={project.slug} className={s.card} data-reveal="card">
-            <div className={s.image}>
+            <div
+              className={s.image}
+              style={imageRatios ? { aspectRatio: imageRatios[project.slug] } : undefined}
+            >
               <div className={s.imageViewport}>
                 <Image
                   src={project.cover}
@@ -31,17 +40,20 @@ export function ProjectGrid({ items = projects }: { items?: Project[] }) {
                 </div>
               }
               indicator={
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  focusable="false"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" />
-                </svg>
+                <>
+                  {imageRatios && <span>Детальніше</span>}
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    focusable="false"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" />
+                  </svg>
+                </>
               }
             >
               <div className={s.caseResults}>
