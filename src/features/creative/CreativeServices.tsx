@@ -54,26 +54,18 @@ export function CreativeServices() {
         description="Від першого враження до щоденної роботи. Сайти, розробка, аудит безпеки, контент, графічний дизайн і брендинг — комплексні рішення для вашого бізнесу."
       />
       <div className={s.serviceMobile}>
-        {services.map((service, i) =>
-          service.href ? (
-            <AnchorLink key={service.title} href={service.href} className={s.servicePageLink}>
-              {service.title}
-              <span>Дізнатися більше</span>
-            </AnchorLink>
-          ) : (
-            <Disclosure
-              key={service.title}
-              title={service.title}
-              defaultOpen={i === 0}
-              reveal={false}
-              className={s.serviceAccordion}
-            >
-              <div className={s.servicePanel}>
-                <ServiceContent service={service} />
-              </div>
-            </Disclosure>
-          ),
-        )}
+        {services.map((service) => (
+          <Disclosure
+            key={service.title}
+            title={service.title}
+            reveal={false}
+            className={s.serviceAccordion}
+          >
+            <div className={s.servicePanel}>
+              <ServiceContent service={service} />
+            </div>
+          </Disclosure>
+        ))}
       </div>
       <div className={s.serviceGrid}>
         <nav className={s.serviceTabs} aria-label="Послуги">

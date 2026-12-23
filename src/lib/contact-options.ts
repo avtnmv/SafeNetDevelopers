@@ -1,4 +1,5 @@
-export type ContactVariant = 'general' | 'web' | 'development' | 'graphic' | 'production';
+export type ContactVariant =
+  'general' | 'web' | 'development' | 'graphic' | 'production' | 'security';
 export type ContactOption = { value: string; title: string; detail: string; price: string | null };
 const help: ContactOption = {
   value: 'custom',
@@ -7,6 +8,7 @@ const help: ContactOption = {
   price: null,
 };
 export const contactOptions: Record<ContactVariant, ContactOption[]> = {
+  security: [],
   general: [
     { value: 'sites', title: 'Сайти', detail: 'Лендінги та сайти для бізнесу', price: null },
     {
@@ -179,6 +181,14 @@ export const contactOptions: Record<ContactVariant, ContactOption[]> = {
   ],
 };
 export const contactCopy = {
+  security: {
+    heading: 'Обговоримо аудит безпеки',
+    label: 'Об’єкт перевірки',
+    legend: 'Оберіть об’єкт перевірки',
+    placeholder: 'Що потрібно перевірити? Не надсилайте паролі чи ключі доступу.',
+    benefit: 'Уточнимо, як працює ваш продукт і які дані потребують захисту.',
+    next: 'Погодимо межі перевірки, строки та вартість аудиту.',
+  },
   general: {
     heading: 'Знайдемо рішення для вашого бізнесу',
     label: 'Яка послуга вас цікавить?',

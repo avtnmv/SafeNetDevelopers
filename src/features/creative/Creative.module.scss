@@ -998,9 +998,6 @@
 .hero h1 span {
   animation-name: heroReveal;
 }
-.serviceImage img {
-  filter: saturate(0.25);
-}
 @keyframes heroZoom {
   from {
     transform: scale(1.4);
@@ -1088,13 +1085,20 @@
     border-bottom: 1px solid #333;
     summary {
       padding: 22px 0;
-      font-size: clamp(26px, 6vw, 38px);
+      align-items: center;
+      font-size: 24px;
+      font-weight: 500;
       line-height: 1.2;
       letter-spacing: -0.06em;
-      color: #aaa;
-    }
-    &[open] summary {
-      color: white;
+      color: #fff;
+      > span {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        color: inherit;
+        line-height: 1;
+      }
     }
     summary:focus-visible {
       outline: 2px solid white;
@@ -1153,21 +1157,5 @@
 @media (max-width: 809px) {
   .caseVideo {
     border-radius: 18px;
-  }
-}
-
-.servicePageLink {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px 0;
-  border-bottom: 1px solid #ccc;
-  font-size: 24px;
-  font-weight: 500;
-  @include focus;
-  span {
-    font-size: 14px;
-    font-weight: 400;
   }
 }

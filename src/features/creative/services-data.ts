@@ -11,7 +11,7 @@ export const creativeServices = [
       'Сайти компаній, корпоративні сайти та каталоги.',
       'Інтернет-магазини, аналітика та інтеграції під ваші процеси.',
     ],
-    image: '/media/creative-design',
+    image: '/media/creative-sites-skyrend',
     vector: false,
   },
   {
@@ -29,11 +29,12 @@ export const creativeServices = [
       'Інтеграції з платіжними сервісами, CRM, обліковими системами та API.',
       'Автоматизація бізнес-процесів.',
     ],
-    image: '/media/creative-development',
+    image: '/media/creative-halftone-hands',
     vector: false,
   },
   {
     title: 'Аудит безпеки',
+    href: '/security-audit',
     subtitle: 'Перевірка безпеки сайтів і застосунків',
     description:
       'Виявляємо вразливості, які можуть поставити під загрозу дані та роботу вашого бізнесу. Перевіряємо сайт або застосунок у погодженому обсязі й надаємо зрозумілий план усунення ризиків.',
@@ -61,7 +62,7 @@ export const creativeServices = [
       'AI-відео: AI-аватари, озвучення та переклад роликів іншими мовами.',
       'Комплексний контент-пакет на місяць.',
     ],
-    image: '/media/creative-editing',
+    image: '/media/creative-content-cameraman',
     vector: false,
   },
   {
@@ -81,8 +82,8 @@ export const creativeServices = [
       'Презентації та комерційні пропозиції.',
       'Поліграфія: візитки, флаєри, буклети й меню.',
     ],
-    image: '/media/creative-graphic-layout',
-    vector: true,
+    image: '/media/creative-graphic-social',
+    vector: false,
   },
   {
     title: 'Брендинг',
@@ -97,7 +98,7 @@ export const creativeServices = [
       'Комплексний брендинг під ключ.',
       'Індивідуальні рішення з брендингу під ваші завдання.',
     ],
-    image: '/media/creative-brand-identity',
-    vector: true,
+    image: '/media/creative-branding-chair',
+    vector: false,
   },
 ];

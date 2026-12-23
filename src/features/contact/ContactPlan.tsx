@@ -5,6 +5,7 @@ import { contactOptions, type ContactVariant } from '@/lib/contact-options';
 
 const defaults: Record<ContactVariant, string> = {
   general: 'custom',
+  security: 'security',
   web: 'sites',
   development: 'development',
   graphic: 'graphic-help',
